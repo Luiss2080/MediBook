@@ -16,7 +16,7 @@ class Connection
         $config = require __DIR__ . '/database.php';
         
         try {
-            $dsn = "mysql:host={$config['host']};dbname={$config['database']};charset={$config['charset']}";
+            $dsn = "mysql:host={$config['host']};port={$config['port']};dbname={$config['database']};charset={$config['charset']}";
             $this->connection = new PDO(
                 $dsn,
                 $config['username'],
