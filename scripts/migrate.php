@@ -148,9 +148,9 @@ try {
     
     echo "🎉 ¡Migración completada exitosamente!\n\n";
     echo "📝 Credenciales de prueba:\n";
-    echo "   Admin: admin@medibook.com / password123\n";
-    echo "   Doctor: doctor@medibook.com / password123\n";
-    echo "   Paciente: patient@medibook.com / password123\n\n";
+    echo "   Admin: admin@medibook.com / password\n";
+    echo "   Doctor: doctor@medibook.com / password\n";
+    echo "   Paciente: patient@medibook.com / password\n\n";
     
 } catch (Exception $e) {
     echo "❌ Error fatal: " . $e->getMessage() . "\n";

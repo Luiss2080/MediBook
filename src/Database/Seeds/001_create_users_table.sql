@@ -2,7 +2,7 @@
 -- Fecha: 2025-10-14
 -- Descripción: Usuarios iniciales con roles admin, doctor y patient
 
--- Insertar usuarios iniciales (contraseñas hasheadas para 'password123')
+-- Insertar usuarios iniciales (contraseñas hasheadas para 'password')
 INSERT INTO users (
     username, 
     email, 
