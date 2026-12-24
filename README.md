@@ -34,6 +34,19 @@ Capturas reales de la aplicación corriendo en local:
 |---|---|
 | <img src="docs/screenshots/login.png" alt="Pantalla de inicio de sesión de MediBook" width="420" /> | <img src="docs/screenshots/registro.png" alt="Pantalla de registro de MediBook" width="420" /> |
 
+Paneles por rol (usuarios de ejemplo; los botones de citas llevan a módulos que aún no existen):
+
+<table>
+ <tr>
+  <td align="center" valign="top"><img src="docs/screenshots/panel-admin.png" width="420" alt="Panel del administrador con totales y accesos"><br><sub>Panel de administrador</sub></td>
+  <td align="center" valign="top"><img src="docs/screenshots/panel-doctor.png" width="420" alt="Portal médico con agenda, pacientes y horario"><br><sub>Panel del doctor</sub></td>
+ </tr>
+ <tr>
+  <td align="center" valign="top"><img src="docs/screenshots/panel-paciente.png" width="420" alt="Portal del paciente con citas e información personal"><br><sub>Panel del paciente</sub></td>
+  <td align="center" valign="top"><img src="docs/screenshots/recuperar.png" width="420" alt="Formulario para recuperar la contraseña"><br><sub>Recuperar contraseña</sub></td>
+ </tr>
+</table>
+
 ## ✨ Características
 
 | Característica | Detalle |
@@ -104,7 +117,7 @@ Rutas útiles (cada pantalla es un archivo PHP):
 - `http://localhost:8000/src/Views/auth/login.php` y `.../register.php`.
 
 > ⚠️ `migrate.php` siembra `admin@medibook.com`, `doctor@medibook.com` y `patient@medibook.com`, los tres con
-> la contraseña `password123`, y la página de bienvenida las muestra en pantalla. Son solo para desarrollo:
+> la contraseña `password`. Son solo para desarrollo:
 > no uses estos seeds en una base de datos real.
 
 <details>
