@@ -258,15 +258,15 @@
                     </div>
                     <div class="credential-item">
                         <strong>Administrador:</strong> 
-                        <span class="credential-email">admin@medibook.com</span> / password123
+                        <span class="credential-email">admin@medibook.com</span> / password
                     </div>
                     <div class="credential-item">
                         <strong>Doctor:</strong> 
-                        <span class="credential-email">doctor@medibook.com</span> / password123
+                        <span class="credential-email">doctor@medibook.com</span> / password
                     </div>
                     <div class="credential-item">
                         <strong>Paciente:</strong> 
-                        <span class="credential-email">patient@medibook.com</span> / password123
+                        <span class="credential-email">patient@medibook.com</span> / password
                     </div>
                     <div class="text-center mt-2">
                         <small class="text-muted">
