@@ -59,7 +59,7 @@ final class Listado
         $activa = 'todas';
         if (!empty($mod['tabs'])) {
             $col = $mod['tabs']['col'];
-            $cuentas = array_column(Db::filas("SELECT $col AS v, COUNT(*) n FROM {$mod['from']} WHERE " . implode(' AND ', $base) . " GROUP BY $col", $params), 'n', 'v');
+            $cuentas = array_column(Db::filas("SELECT v, COUNT(*) n FROM (SELECT $col AS v FROM {$mod['from']} WHERE " . implode(' AND ', $base) . ") t GROUP BY v", $params), 'n', 'v');
             $tabs['todas'] = ['Todas', 'list', (int) array_sum($cuentas)];
             foreach ($mod['tabs']['valores'] as $v => [$et, $ic]) {
                 $tabs[$v] = [$et, $ic, (int) ($cuentas[$v] ?? 0)];
