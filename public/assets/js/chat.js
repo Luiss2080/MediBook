@@ -13,7 +13,7 @@
 
   const burbuja = (quien, txt) => {
     const b = document.createElement('div');
-    b.className = quien === 'bot' ? 'max-w-[88%] rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-left leading-relaxed text-slate-800 shadow-sm ring-1 ring-ciruela-100 animate-subir' : 'ml-auto max-w-[88%] rounded-2xl rounded-br-sm bg-ciruela-700 px-3.5 py-2.5 text-left text-white animate-subir';
+    b.className = quien === 'bot' ? 'w-fit max-w-[88%] rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-left leading-relaxed text-slate-800 shadow-sm ring-1 ring-ciruela-100 animate-subir' : 'ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-sm bg-ciruela-700 px-3.5 py-2.5 text-left text-white animate-subir';
     b.textContent = txt; msgs.append(b); msgs.scrollTop = msgs.scrollHeight; return b;
   };
   const puntos = () => {
