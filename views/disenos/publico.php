@@ -2,7 +2,7 @@
 use MediBook\Core\Vista;
 
 /** @var string $titulo @var string $contenido */
-$d = get_defined_vars();
+$d = get_defined_vars() + ['wa' => \MediBook\Services\Ajustes::get('whatsapp'), 'tel' => \MediBook\Services\Ajustes::get('telefono'), 'dir' => \MediBook\Services\Ajustes::get('direccion'), 'clinica' => \MediBook\Services\Ajustes::get('clinica')];
 ?>
 <!DOCTYPE html>
 <html lang="es-BO">
