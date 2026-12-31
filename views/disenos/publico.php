@@ -23,6 +23,8 @@ $d = get_defined_vars() + ['wa' => \MediBook\Services\Ajustes::get('whatsapp'), 
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/turnos.js" defer></script>
 <script src="/assets/js/inicio.js" defer></script>
+<script src="/assets/js/cabecera.js" defer></script>
+<script src="/assets/js/pie.js" defer></script>
 <script src="/assets/js/chat.js" defer></script>
 </body>
 </html>

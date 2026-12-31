@@ -8,7 +8,7 @@
     <p class="mt-2 text-xs font-bold uppercase tracking-wide text-ciruela-600">Actualizado: <?= e($actualizado) ?> · texto de ejemplo para una demostración</p>
     <div class="mt-8 space-y-4 text-left">
       <?php foreach ($bloques as $i => [$h, $t]): ?>
-        <article class="boleto-simple rounded-2xl border border-ciruela-100 bg-white p-5 shadow-sm"><h2 class="flex items-center gap-2 font-display text-xl font-extrabold text-ciruela-900"><span class="grid h-7 w-7 place-items-center rounded-full bg-mostaza-300 text-sm"><?= $i + 1 ?></span><?= e($h) ?></h2><p class="mt-2 text-slate-700"><?= e($t) ?></p></article>
+        <article class="rounded-2xl border border-ciruela-100 bg-white p-5 shadow-sm"><h2 class="flex items-center gap-2 font-display text-xl font-extrabold text-ciruela-900"><span class="grid h-7 w-7 place-items-center rounded-full bg-mostaza-300 text-sm"><?= $i + 1 ?></span><?= e($h) ?></h2><p class="mt-2 text-slate-700"><?= e($t) ?></p></article>
       <?php endforeach; ?>
     </div>
     <a href="/" class="btn-borde mt-8"><?= icono('arrow-left', 'h-4 w-4') ?>Volver al inicio</a>
