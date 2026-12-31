@@ -1,0 +1,51 @@
+CREATE TABLE especialidades (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(80) NOT NULL UNIQUE,
+  icono VARCHAR(40) NOT NULL DEFAULT 'stethoscope',
+  descripcion VARCHAR(255) NOT NULL DEFAULT '',
+  duracion_min SMALLINT UNSIGNED NOT NULL DEFAULT 30,
+  precio DECIMAL(10,2) NOT NULL DEFAULT 0,
+  activa TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- fin
+CREATE TABLE doctores (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT UNSIGNED NOT NULL UNIQUE,
+  especialidad_id INT UNSIGNED NOT NULL,
+  matricula VARCHAR(30) NOT NULL,
+  consultorio VARCHAR(60) NOT NULL,
+  sede VARCHAR(60) NOT NULL,
+  anios TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  bio VARCHAR(400) NOT NULL DEFAULT '',
+  activo TINYINT(1) NOT NULL DEFAULT 1,
+  CONSTRAINT fk_doc_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+  CONSTRAINT fk_doc_esp FOREIGN KEY (especialidad_id) REFERENCES especialidades(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- fin
+CREATE TABLE disponibilidad (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  doctor_id INT UNSIGNED NOT NULL,
+  dia TINYINT UNSIGNED NOT NULL,
+  desde TIME NOT NULL,
+  hasta TIME NOT NULL,
+  CONSTRAINT fk_disp_doc FOREIGN KEY (doctor_id) REFERENCES doctores(id) ON DELETE CASCADE,
+  KEY idx_doc_dia (doctor_id, dia)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- fin
+CREATE TABLE pacientes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT UNSIGNED NULL UNIQUE,
+  nombres VARCHAR(80) NOT NULL,
+  apellidos VARCHAR(80) NOT NULL,
+  ci VARCHAR(20) NOT NULL UNIQUE,
+  nacimiento DATE NOT NULL,
+  sexo ENUM('f','m') NOT NULL,
+  telefono VARCHAR(30) NOT NULL,
+  email VARCHAR(160) NULL,
+  sangre VARCHAR(5) NULL,
+  alergias VARCHAR(200) NULL,
+  direccion VARCHAR(160) NULL,
+  creado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_pac_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+  KEY idx_apellidos (apellidos, nombres)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
