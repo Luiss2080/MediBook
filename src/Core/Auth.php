@@ -20,7 +20,7 @@ final class Auth
             return null;
         }
         static $cache = [];
-        return $cache[$id] ??= Db::fila('SELECT id, nombre, email, rol, oficina_id, activo FROM usuarios WHERE id = ? AND activo = 1', [$id]);
+        return $cache[$id] ??= Db::fila('SELECT id, nombre, email, rol, telefono, activo FROM usuarios WHERE id = ? AND activo = 1', [$id]);
     }
 
     public static function olvidarCache(): void
@@ -82,6 +82,6 @@ final class Auth
 
     public static function inicio(string $rol): string
     {
-        return $rol === 'cliente' ? '/banca' : '/panel';
+        return '/panel';
     }
 }

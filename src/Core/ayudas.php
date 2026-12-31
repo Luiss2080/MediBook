@@ -16,9 +16,9 @@ function icono(string $nombre, string $clases = 'h-5 w-5'): string
     return Icono::svg($nombre, $clases);
 }
 
-function bs(float|string|int $monto, string $moneda = 'BOB'): string
+function bs(float|string|int $monto): string
 {
-    return '<span class="monto">' . Dinero::fmt($monto, $moneda) . '</span>';
+    return '<span class="monto">' . Dinero::fmt($monto) . '</span>';
 }
 
 function fecha(?string $f, bool $hora = false): string
