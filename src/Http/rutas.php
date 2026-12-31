@@ -6,6 +6,7 @@ use MediBook\Http\ApiController;
 use MediBook\Http\AuthController;
 use MediBook\Http\InicioController;
 use MediBook\Http\PanelController;
+use MediBook\Http\LegalController;
 use MediBook\Http\PublicoController;
 use MediBook\Http\ReportesController;
 use MediBook\Http\ReservarController;
@@ -15,6 +16,9 @@ use MediBook\Http\SalaController;
 // Web pública
 $router->get('/', [PublicoController::class, 'inicio']);
 $router->get('/turno', [PublicoController::class, 'turno']);
+foreach (['privacidad', 'terminos', 'cookies'] as $legal) {
+    $router->get('/' . $legal, [LegalController::class, 'ver']);
+}
 $router->get('/api/horarios', [ApiController::class, 'horarios']);
 $router->get('/api/buscar', [ApiController::class, 'buscar']);
 
