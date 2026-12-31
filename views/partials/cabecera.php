@@ -35,7 +35,7 @@ $grupos = Menu::grupos();
             <?php foreach ($g['items'] as $it): ?>
               <a href="<?= e($it['u']) ?>" class="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition hover:border-mostaza-300 hover:bg-mostaza-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mostaza-500">
                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ciruela-100 text-ciruela-700 transition group-hover:bg-ciruela-700 group-hover:text-mostaza-300"><?= icono($it['i'], 'h-5 w-5') ?></span>
-                <span class="min-w-0"><span class="block truncate text-sm font-extrabold text-ciruela-900"><?= e($it['t']) ?></span><span class="block truncate text-xs text-slate-600"><?= e($it['d']) ?></span></span></a>
+                <span class="min-w-0"><span class="block text-sm font-extrabold text-ciruela-900"><?= e($it['t']) ?></span><span class="line-clamp-2 text-xs text-slate-600"><?= e($it['d']) ?></span></span></a>
             <?php endforeach; ?>
           </div>
           <div class="relative mt-4 flex items-center justify-between gap-4 rounded-2xl bg-ciruela-900 px-5 py-3 text-sm text-ciruela-100"><p class="flex items-center gap-2"><?= icono('ticket', 'h-4 w-4 text-mostaza-300') ?>Toma tu boleto de horario libre: sin filas ni llamadas.</p><a href="/#buscar" class="btn-primario !py-2 !text-xs">Reservar cita<?= icono('arrow-right', 'h-3.5 w-3.5') ?></a></div>
