@@ -9,11 +9,17 @@ use MediBook\Core\Db;
 /** Horarios libres de cada doctor: su disponibilidad semanal menos lo ya reservado y lo ya pasado. */
 final class Agenda
 {
+    /** Feriados nacionales de fecha fija (Año Nuevo, Estado Plurinacional, Trabajo, Independencia y Navidad). */
+    public const FERIADOS = ['01-01', '01-22', '05-01', '08-06', '12-25'];
+
     /** @return list<array{hora:string,libre:bool}> */
     public static function horarios(int $doctorId, string $fecha): array
     {
         $d = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
         if (!$d || $d->format('Y-m-d') !== $fecha) {
+            return [];
+        }
+        if (in_array($d->format('m-d'), self::FERIADOS, true)) {
             return [];
         }
         $hoy = new DateTimeImmutable('today');

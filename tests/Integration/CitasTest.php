@@ -100,6 +100,12 @@ final class CitasTest extends TestCase
         $this->assertGreaterThan(0, (int) Db::valor('SELECT turno FROM citas WHERE id = ?', [$id]));
     }
 
+    public function testNoHayHorariosEnFeriados(): void
+    {
+        $f = (new \DateTimeImmutable('today'))->modify('+1 year')->format('Y') . '-01-01';
+        $this->assertSame([], Agenda::horarios(1, $f));
+    }
+
     public function testNoHayHorariosEnElPasadoNiEnDomingo(): void
     {
         $this->assertSame([], Agenda::horarios(1, date('Y-m-d', strtotime('-1 day'))));
