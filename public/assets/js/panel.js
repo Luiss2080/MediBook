@@ -24,6 +24,7 @@
       r.append(mk('dt', 'text-[11px] font-bold uppercase tracking-wide text-ciruela-700', x.l), mk('dd', 'whitespace-pre-line break-words text-sm font-semibold text-tinta', x.v));
       det.append(r);
     });
+    if (d.detalle.length % 2 === 1) det.lastElementChild.classList.add('sm:col-span-2');
     if (!d.detalle.length) det.append(mk('p', 'text-sm text-slate-600 sm:col-span-2', d.sub));
     MediBookModal.abrir(ver);
   }
