@@ -55,8 +55,9 @@ return [
         'panel' => [['inicio', 'Fecha y hora', 'calendar-clock', 'fechahora'], ['estado', 'Estado', 'badge-check', 'estado'], ['turno', 'Turno del día', 'ticket', 'texto', 'Aún sin turno'], ['monto', 'Consulta', 'banknote', 'bs']],
         'detalle' => [['doctor', 'Doctor', 'stethoscope', 'texto'], ['consultorio', 'Consultorio', 'door-open', 'texto'], ['sede', 'Sede', 'map-pin', 'texto'], ['ci', 'CI del paciente', 'id-card', 'texto'], ['telefono', 'Teléfono', 'phone', 'texto'], ['motivo', 'Motivo', 'clipboard-pen', 'texto'], ['notas', 'Notas internas', 'notebook-pen', 'texto', 'Sin notas'], ['canal', 'Se reservó por', 'smartphone', 'canal'], ['codigo', 'Código de seguimiento', 'qr-code', 'texto']],
     ],
-    'acciones' => [
-        ['n' => 'estado', 'l' => 'Siguiente paso', 'i' => 'arrow-right', 'roles' => ['admin', 'recepcion', 'doctor']],
+    'siguiente' => [
+        'roles' => ['admin', 'recepcion', 'doctor'],
+        'pasos' => ['pendiente' => ['confirmada', 'Confirmar cita', 'calendar-check'], 'confirmada' => ['en_sala', 'Llegó a sala', 'armchair'], 'en_sala' => ['atendida', 'Marcar atendida', 'circle-check']],
     ],
     'guardar' => function (array $d, ?array $actual, array $u, array $post): int {
         $esPac = $u['rol'] === 'paciente';
