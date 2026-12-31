@@ -61,4 +61,6 @@
   .tabla-resp td.td-acciones { justify-content: center; }
   .tabla-resp td.td-acciones::before { display: none; }
   .tabla-resp td > span, .tabla-resp td > div { min-width: 0; }
+  .tabla-resp .truncate { white-space: normal; overflow: visible; text-overflow: clip; }
+  .tabla-resp td .max-w-\[10\.5rem\], .tabla-resp td .max-w-\[9rem\] { max-width: none; }
 }
