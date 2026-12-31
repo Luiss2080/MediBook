@@ -95,7 +95,7 @@ final class CitasTest extends TestCase
         }
         Citas::cambiarEstado($id, 'confirmada');
         // Solo el día de la cita se puede pasar a sala.
-        Db::ejecutar('UPDATE citas SET inicio = CONCAT(CURDATE(), " 23:00:00"), fin = CONCAT(CURDATE(), " 23:30:00") WHERE id = ?', [$id]);
+        Db::ejecutar('UPDATE citas SET inicio = CONCAT(CURDATE(), " 00:10:00"), fin = CONCAT(CURDATE(), " 00:40:00") WHERE id = ?', [$id]);
         Citas::cambiarEstado($id, 'en_sala');
         $this->assertGreaterThan(0, (int) Db::valor('SELECT turno FROM citas WHERE id = ?', [$id]));
     }
