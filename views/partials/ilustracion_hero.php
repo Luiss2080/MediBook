@@ -14,7 +14,7 @@
   </g>
   <g stroke="#66348a" stroke-opacity=".18" stroke-width="2"><path d="M84 140h170M84 172h170M84 204h170M84 236h170M84 268h170M84 300h170M84 332h170M84 364h170M316 140h170M316 172h170M316 204h170"/></g>
   <g fill="#fbf5e8" stroke="#2b1640" stroke-width="3"><circle cx="280" cy="110" r="9"/><circle cx="280" cy="170" r="9"/><circle cx="280" cy="230" r="9"/><circle cx="280" cy="290" r="9"/><circle cx="280" cy="350" r="9"/></g>
-  <text x="84" y="122" font-family="Fraunces, serif" font-size="26" font-weight="800" fill="#3d2054">Hoy, jueves</text>
+  <text x="84" y="122" font-family="Fraunces, serif" font-size="22" font-weight="800" fill="#3d2054">Hoy en tu cuaderno</text>
   <g font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#512a6f">
     <text x="84" y="160">08:30 · Medicina general</text><text x="84" y="192">09:00 · Pediatría</text><text x="84" y="224">10:30 · Cardiología</text><text x="84" y="256">11:00 · Dermatología</text>
   </g>
