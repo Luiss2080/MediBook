@@ -13,7 +13,8 @@
     if (!r.doctores.length) { p.textContent = 'No hay doctores para esa especialidad.'; cont.append(p); return; }
     r.doctores.forEach((d) => cont.append(MBTurnos.tarjeta(d, ir)));
   }
-  document.getElementById('b-ir').addEventListener('click', buscar);
+  document.getElementById('buscador').addEventListener('submit', (e) => { e.preventDefault(); buscar(); });
+  document.getElementById('b-ir').addEventListener('click', (e) => { e.preventDefault(); buscar(); });
   esp.addEventListener('change', buscar);
   document.querySelectorAll('[data-esp]').forEach((a) => a.addEventListener('click', () => { esp.value = a.dataset.esp; buscar(); }));
   buscar();

@@ -28,7 +28,7 @@ $faq = [
         <?php endforeach; ?>
       </dl>
     </div>
-    <div class="flex justify-center"><div class="animate-flota"><?= Vista::parcial('partials/ilustracion_hero') ?></div></div>
+    <div class="flex w-full justify-center"><div class="flex w-full justify-center animate-flota"><?= Vista::parcial('partials/ilustracion_hero') ?></div></div>
   </div>
 </section>
 
@@ -59,7 +59,7 @@ $faq = [
   <div class="pointer-events-none absolute inset-0 fondo-puntos-claro"></div>
   <div class="relative mx-auto max-w-7xl">
     <div class="titulo-seccion"><span class="chip bg-mostaza-400 text-ciruela-950"><?= icono('ticket', 'h-3.5 w-3.5') ?>Buscador de citas</span><h2 class="mt-3 font-display text-4xl font-extrabold">Toma tu <span class="text-mostaza-300">boleto de horario</span></h2><p class="mt-3 text-ciruela-100">Mira quién atiende y cuándo. Para reservar necesitas ingresar o crear tu cuenta.</p></div>
-    <form id="buscador" class="mx-auto mb-8 grid max-w-3xl gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur sm:grid-cols-3" onsubmit="return false">
+    <form id="buscador" class="mx-auto mb-8 grid max-w-3xl gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur sm:grid-cols-3">
       <label class="block text-left"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-mostaza-300">Especialidad</span><select id="b-esp" class="campo"><option value="">Todas</option><?php foreach ($esp as $e): ?><option value="<?= (int) $e['id'] ?>"><?= e($e['nombre']) ?></option><?php endforeach; ?></select></label>
       <label class="block text-left"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-mostaza-300">Desde el día</span><input id="b-fecha" type="date" class="campo" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d') ?>"></label>
       <button id="b-ir" class="btn-mostaza self-end !py-3"><?= icono('search', 'h-4 w-4') ?>Buscar</button>
