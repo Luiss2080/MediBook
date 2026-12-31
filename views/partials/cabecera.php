@@ -44,7 +44,7 @@ $grupos = Menu::grupos();
     <?php endforeach; ?>
   </div>
 </header>
-<div id="cajon" hidden class="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menú principal">
+<div id="cajon" hidden class="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label="Menú principal">
   <div data-cajon-cerrar class="absolute inset-0 bg-ciruela-950/70 backdrop-blur-sm"></div>
   <aside class="absolute inset-y-0 right-0 flex w-[min(22rem,92vw)] flex-col bg-white shadow-2xl">
     <div class="flex items-center justify-between border-b border-ciruela-100 px-4 py-3"><span class="font-display text-xl font-extrabold text-ciruela-900">Medi<span class="text-mostaza-600">Book</span></span><button type="button" data-cajon-cerrar class="grid h-10 w-10 place-items-center rounded-full bg-ciruela-50 text-ciruela-800" aria-label="Cerrar el menú"><?= icono('x', 'h-5 w-5') ?></button></div>
