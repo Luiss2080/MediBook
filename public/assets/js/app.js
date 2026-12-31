@@ -113,7 +113,6 @@
     if (c) { navigator.clipboard?.writeText(location.href); const t = c.lastChild; const o = t.textContent; t.textContent = '¡Copiado!'; setTimeout(() => { t.textContent = o; }, 1500); }
     if (ev.target.closest('[data-imprimir]')) window.print();
   });
-  $$('[data-menu-publico]').forEach((b) => b.addEventListener('click', () => $('#menu-publico')?.classList.toggle('hidden')));
 
   /* ---------- Ctrl K: buscador de secciones ---------- */
   const paleta = $('#paleta');

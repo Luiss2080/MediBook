@@ -1,0 +1,34 @@
+/* Cabecera pública: mega menú con grupos desplegables y cajón móvil con acordeones. */
+(() => {
+  'use strict';
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const botones = $$('[data-grupo]');
+  const panel = (b) => document.getElementById(b.getAttribute('aria-controls'));
+  const cerrar = () => botones.forEach((b) => { b.setAttribute('aria-expanded', 'false'); panel(b).hidden = true; });
+  botones.forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const abrir = b.getAttribute('aria-expanded') !== 'true';
+    cerrar();
+    if (abrir) { b.setAttribute('aria-expanded', 'true'); panel(b).hidden = false; }
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#cabecera')) cerrar(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cerrar(); cajon(false); } });
+  $$('#cabecera a').forEach((a) => a.addEventListener('click', cerrar));
+
+  const caj = document.getElementById('cajon');
+  const abrirBtn = document.querySelector('[data-menu-publico]');
+  function cajon(abrir) {
+    if (!caj) return;
+    caj.hidden = !abrir; abrirBtn.setAttribute('aria-expanded', String(abrir));
+    document.body.classList.toggle('overflow-hidden', abrir);
+    if (abrir) caj.querySelector('[data-cajon-cerrar]').focus();
+  }
+  abrirBtn?.addEventListener('click', () => cajon(true));
+  $$('[data-cajon-cerrar]').forEach((b) => b.addEventListener('click', () => cajon(false)));
+  $$('#cajon a').forEach((a) => a.addEventListener('click', () => cajon(false)));
+  $$('[data-acordeon]').forEach((b) => b.addEventListener('click', () => {
+    const ab = b.getAttribute('aria-expanded') !== 'true';
+    $$('[data-acordeon]').forEach((o) => { o.setAttribute('aria-expanded', 'false'); document.getElementById(o.dataset.acordeon).hidden = true; });
+    b.setAttribute('aria-expanded', String(ab)); document.getElementById(b.dataset.acordeon).hidden = !ab;
+  }));
+})();
