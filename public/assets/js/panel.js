@@ -5,7 +5,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const cfg = JSON.parse($('#cfg-modulo')?.textContent || '{}');
   const ver = $('#m-ver');
-  const form = $('#m-form');
+  const modalForm = $('#m-form');
+  const form = $('#m-form form');
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 
   /* ---------- Ver ---------- */
@@ -49,7 +50,7 @@
     }
     const h = $('[data-horario]', form);
     if (h) iniciarHorario(h, d);
-    MediBookModal.abrir(form);
+    MediBookModal.abrir(modalForm);
   }
 
   /* ---------- Horarios libres (consulta al servidor) ---------- */
