@@ -1,32 +1,16 @@
 {
   "name": "medibook",
-  "version": "1.0.0",
-  "description": "Sistema de gestión de citas médicas",
-  "main": "index.js",
+  "private": true,
+  "description": "Estilos compilados de MediBook (Tailwind) y fuentes locales.",
   "scripts": {
-    "dev": "webpack --mode development --watch",
-    "build": "webpack --mode production",
-    "watch": "webpack --watch"
+    "css": "tailwindcss -c tailwind.config.js -i resources/app.css -o public/assets/css/app.css --minify",
+    "css:watch": "tailwindcss -c tailwind.config.js -i resources/app.css -o public/assets/css/app.css --watch"
   },
-  "keywords": [
-    "medical",
-    "appointments",
-    "healthcare"
-  ],
-  "author": "Tu Nombre",
-  "license": "MIT",
   "devDependencies": {
-    "webpack": "^5.90.0",
-    "webpack-cli": "^5.1.4",
-    "css-loader": "^6.10.0",
-    "style-loader": "^3.3.4"
-  },
-  "dependencies": {
-    "bootstrap": "^5.3.2",
-    "@popperjs/core": "^2.11.8",
-    "fullcalendar": "^6.1.10",
-    "chart.js": "^4.4.1",
-    "sweetalert2": "^11.10.5",
-    "axios": "^1.6.7"
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "lucide-static": "^1.97.0",
+    "simple-icons": "^16.42.0",
+    "tailwindcss": "^3.4.19"
   }
 }

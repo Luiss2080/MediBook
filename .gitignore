@@ -67,3 +67,8 @@ yarn-error.log
 .Trashes
 ehthumbs.db
 Desktop.ini
+# Datos locales
+/storage/
+/test-results/
+.phpunit.cache/
+.phpunit.result.cache

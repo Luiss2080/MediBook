@@ -1,51 +1,31 @@
 {
-  "name": "medibook/medibook",
-  "description": "Sistema de gestión de citas médicas",
+  "name": "luiss2080/medibook",
+  "description": "MediBook: cuaderno de turnos y citas médicas con paneles por rol (PHP puro + MySQL).",
   "type": "project",
   "license": "MIT",
-  "authors": [
-    {
-      "name": "Tu Nombre",
-      "email": "tu-email@ejemplo.com"
-    }
-  ],
   "require": {
-    "php": "^8.1",
-    "phpmailer/phpmailer": "^6.9",
-    "vlucas/phpdotenv": "^5.6",
-    "dompdf/dompdf": "^3.1",
-    "phpoffice/phpspreadsheet": "^2.2"
+    "php": ">=8.1",
+    "ext-mbstring": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*"
   },
   "require-dev": {
-    "phpunit/phpunit": "^10.5 || ^11.0",
-    "friendsofphp/php-cs-fixer": "^3.48"
+    "phpunit/phpunit": "^10.5 || ^11.0"
   },
   "autoload": {
-    "psr-4": {
-      "MediBook\\": "src/",
-      "MediBook\\Database\\": "config/"
-    }
+    "psr-4": { "MediBook\\": "src/" }
   },
   "autoload-dev": {
-    "psr-4": {
-      "Tests\\": "tests/"
-    }
+    "psr-4": { "Tests\\": "tests/" }
   },
   "scripts": {
+    "migrar": "php bin/migrar.php",
+    "sembrar": "php bin/sembrar.php",
+    "lint": "php bin/lint.php",
     "test": "phpunit",
-    "cs-fix": "php-cs-fixer fix",
-    "post-install-cmd": [
-      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-    ]
+    "serve": "php -S 127.0.0.1:50450 -t public public/router.php"
   },
-  "config": {
-    "optimize-autoloader": true,
-    "preferred-install": "dist",
-    "sort-packages": true,
-    "allow-plugins": {
-      "php-http/discovery": true
-    }
-  },
+  "config": { "optimize-autoloader": true, "sort-packages": true },
   "minimum-stability": "stable",
   "prefer-stable": true
 }
