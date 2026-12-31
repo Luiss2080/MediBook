@@ -13,6 +13,8 @@ final class Presentar
     private const DIAS = [1 => 'Lunes', 2 => 'Martes', 3 => 'Miércoles', 4 => 'Jueves', 5 => 'Viernes', 6 => 'Sábado', 7 => 'Domingo'];
     private const ROLES = ['admin' => 'Administración', 'recepcion' => 'Recepción', 'doctor' => 'Doctor', 'paciente' => 'Paciente'];
     private const METODOS = ['efectivo' => 'Efectivo', 'qr' => 'QR simulado', 'tarjeta' => 'Tarjeta simulada'];
+    private const ACCIONES = ['ingreso' => 'Ingreso', 'ingreso_fallido' => 'Ingreso fallido', 'salida' => 'Cierre de sesión', 'reservar' => 'Reserva', 'reprogramar' => 'Reprogramación', 'cancelar' => 'Cancelación', 'estado' => 'Cambio de estado', 'cobro' => 'Cobro', 'consulta' => 'Consulta', 'crear' => 'Alta', 'editar' => 'Cambio', 'borrar' => 'Baja', 'ajustes' => 'Ajustes', 'registro' => 'Registro'];
+    private const ENTIDADES = ['usuario' => 'Usuario', 'cita' => 'Cita', 'cobro' => 'Cobro', 'consulta' => 'Historial', 'paciente' => 'Paciente', 'doctor' => 'Doctor', 'especialidad' => 'Especialidad', 'disponibilidad' => 'Disponibilidad', 'ajuste' => 'Ajuste'];
     private const CANALES = ['web' => 'Web', 'recepcion' => 'Recepción', 'telefono' => 'Teléfono'];
 
     public static function dia(int $n): string
@@ -44,6 +46,9 @@ final class Presentar
             'canal' => self::CANALES[(string) $v] ?? (string) $v,
             'sexo' => $v === 'f' ? 'Femenino' : 'Masculino',
             'min' => $v . ' min',
+            'edad' => $v . ' años',
+            'accion' => self::ACCIONES[(string) $v] ?? ucfirst(str_replace('_', ' ', (string) $v)),
+            'entidad' => self::ENTIDADES[(string) $v] ?? ucfirst((string) $v),
             default => (string) $v,
         };
     }
@@ -62,6 +67,7 @@ final class Presentar
             'bs' => '<span class="monto font-bold">' . e($txt) . '</span>',
             'sino' => Ui::chip($txt, (int) $v === 1 ? 'jade' : 'gris'),
             'rol' => Ui::chip($txt, 'ciruela'),
+            'accion' => Ui::chip($txt, 'mostaza'),
             'metodo' => $v ? Ui::chip($txt, 'ciruela') : '<span class="text-slate-500">Sin pagar</span>',
             'fechahora' => '<span class="whitespace-nowrap">' . e($txt) . '</span>',
             'fecha', 'hora', 'dia' => '<span class="whitespace-nowrap">' . e($txt) . '</span>',
