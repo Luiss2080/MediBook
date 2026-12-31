@@ -17,7 +17,7 @@ $wapp = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero reservar 
     <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
       <aside class="shrink-0 border-b border-ciruela-100 bg-white lg:w-[18.5rem] lg:border-b-0 lg:border-r" aria-label="Preguntas frecuentes">
         <p class="hidden px-4 pb-1 pt-3 text-[11px] font-extrabold uppercase tracking-wide text-ciruela-600 lg:block">Preguntas frecuentes</p>
-        <ul id="chat-faq" class="flex gap-2 overflow-x-auto p-2 lg:max-h-full lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pb-3">
+        <ul id="chat-faq" class="flex gap-2 overflow-x-auto p-2 [scrollbar-width:none] lg:[scrollbar-width:thin] lg:max-h-full lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pb-3">
           <?php foreach ($faq as $f): ?><li class="shrink-0"><button type="button" data-faq-id="<?= e($f['id']) ?>" class="group flex w-full items-center gap-2.5 rounded-2xl border border-ciruela-100 bg-papel px-2.5 py-2 text-left text-sm font-bold text-ciruela-900 transition hover:border-mostaza-400 hover:bg-mostaza-50 aria-current:border-ciruela-600 aria-current:bg-ciruela-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mostaza-500"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-ciruela-100 text-ciruela-700 group-hover:bg-ciruela-700 group-hover:text-mostaza-300"><?= icono($f['i'], 'h-4 w-4') ?></span><span class="whitespace-nowrap lg:whitespace-normal lg:flex-1"><?= e($f['q']) ?></span><?= icono('chevron-right', 'hidden h-4 w-4 text-ciruela-400 lg:block') ?></button></li><?php endforeach; ?>
         </ul>
       </aside>
@@ -29,7 +29,7 @@ $wapp = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero reservar 
           <a data-chat-llamado href="/#buscar" class="btn-primario !px-4 !py-2 !text-xs"><?= icono('calendar-plus', 'h-3.5 w-3.5') ?><span>Reservar cita</span></a>
         </div>
         <form id="chat-form" class="border-t border-ciruela-100 bg-white p-3">
-          <div id="chat-rapidas" class="mb-2 flex flex-wrap justify-center gap-1.5"></div>
+          <div id="chat-rapidas" class="mb-2 hidden sm:flex flex-wrap justify-center gap-1.5"></div>
           <div class="flex items-center gap-2 rounded-full border-2 border-ciruela-200 bg-papel py-1 pl-4 pr-1 focus-within:border-ciruela-600"><label for="chat-texto" class="sr-only">Escribe tu consulta</label><input id="chat-texto" maxlength="160" autocomplete="off" placeholder="Escribe tu consulta…" class="min-w-0 flex-1 bg-transparent py-2 text-sm focus:outline-none"><button type="submit" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ciruela-700 text-white hover:bg-ciruela-800" aria-label="Enviar mensaje"><?= icono('send', 'h-4 w-4') ?></button></div>
           <p class="mt-1.5 text-center text-[10px] text-slate-500">Respuestas guiadas, no es una persona ni da diagnósticos. Datos de ejemplo.</p>
         </form>
