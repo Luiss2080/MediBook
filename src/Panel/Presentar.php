@@ -60,7 +60,7 @@ final class Presentar
         $t = $col['t'] ?? 'texto';
         $txt = self::texto($t, $v);
         return match ($t) {
-            'avatar' => '<span class="mx-auto flex w-full max-w-[16rem] items-center gap-2 text-left"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ciruela-500 to-ciruela-800 text-xs font-extrabold text-white">'
+            'avatar' => '<span class="mx-auto flex w-full max-w-[10.5rem] items-center gap-2 text-left"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ciruela-500 to-ciruela-800 text-xs font-extrabold text-white">'
                 . e(Util::iniciales((string) $v)) . '</span><span class="min-w-0"><span class="block truncate font-bold">' . e($txt) . '</span>'
                 . (isset($col['sub']) ? '<span class="block truncate text-xs text-slate-600">' . e(self::texto('texto', $fila[$col['sub']] ?? null)) . '</span>' : '') . '</span></span>',
             'estado' => Ui::estado((string) $v),
@@ -71,7 +71,7 @@ final class Presentar
             'metodo' => $v ? Ui::chip($txt, 'ciruela') : '<span class="text-slate-500">Sin pagar</span>',
             'fechahora' => '<span class="whitespace-nowrap">' . e($txt) . '</span>',
             'fecha', 'hora', 'dia' => '<span class="whitespace-nowrap">' . e($txt) . '</span>',
-            default => '<span class="block max-w-[15rem] truncate" title="' . e($txt) . '">' . e($txt) . '</span>',
+            default => '<span class="block max-w-[9rem] truncate" title="' . e($txt) . '">' . e($txt) . '</span>',
         };
     }
 }

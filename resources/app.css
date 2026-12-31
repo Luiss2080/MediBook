@@ -23,8 +23,8 @@
   .tarjeta { @apply rounded-2xl border border-ciruela-100 bg-white p-5 shadow-sm; }
   .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold; }
   .monto { @apply whitespace-nowrap tabular-nums; }
-  .th { @apply px-2 py-3 text-center text-xs font-bold uppercase tracking-wide text-ciruela-700 xl:px-3; }
-  .td { @apply px-2 py-3 text-center align-middle text-sm xl:px-3; }
+  .th { @apply px-2 py-3 text-center text-xs font-bold uppercase tracking-wide text-ciruela-700; }
+  .td { @apply px-2 py-3 text-center align-middle text-sm; }
   .titulo-seccion { @apply mx-auto mb-12 max-w-2xl text-center; }
   .tarjeta-centro { @apply flex flex-col items-center text-center transition duration-300 hover:-translate-y-1.5 hover:shadow-xl; }
   /* Metáfora propia: cuaderno de turnos. Renglones, espiral y boleto perforado. */
