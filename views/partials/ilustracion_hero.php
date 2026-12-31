@@ -22,7 +22,7 @@
   <g transform="rotate(-6 400 250)"><path d="M320 205h160a8 8 0 0 1 8 8v26a16 16 0 0 0 0 32v26a8 8 0 0 1-8 8H320a8 8 0 0 1-8-8v-26a16 16 0 0 0 0-32v-26a8 8 0 0 1 8-8z" fill="#f4b81f"/>
     <path d="M388 213v84" stroke="#b97609" stroke-width="3" stroke-dasharray="5 6"/>
     <text x="336" y="238" font-family="DM Sans, sans-serif" font-size="12" font-weight="800" fill="#8f560c" letter-spacing="2">TURNO</text><text x="334" y="280" font-family="Fraunces, serif" font-size="42" font-weight="800" fill="#2b1640">A-014</text>
-    <path d="M436 232v28M422 246h28" stroke="#146c55" stroke-width="8" stroke-linecap="round"/></g>
+    <path d="M466 222v22M455 233h22" stroke="#146c55" stroke-width="6" stroke-linecap="round"/></g>
   <g transform="rotate(5 430 350)"><rect x="350" y="322" width="150" height="54" rx="14" fill="#1faa81"/><text x="425" y="346" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="800" fill="#fff">Cita confirmada</text><text x="425" y="365" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#ecfbf5">Hoy · 09:30</text></g>
   <g transform="translate(445 30)" fill="none" stroke="#f4b81f" stroke-width="7" stroke-linecap="round"><path d="M10 0v32q0 24 24 24t24-24V0"/><path d="M34 56v18q0 18 20 18"/><circle cx="62" cy="94" r="12" fill="#f4b81f"/></g>
 </svg>
