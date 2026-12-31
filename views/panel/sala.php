@@ -19,7 +19,7 @@ $sig = ['pendiente' => ['confirmada', 'Confirmar', 'calendar-check'], 'confirmad
       <ul class="space-y-3">
         <?php foreach ($col[$k] as $c): ?>
           <li class="boleto flex items-stretch overflow-hidden bg-papel shadow-sm">
-            <div class="flex w-20 shrink-0 flex-col items-center justify-center bg-<?= $tono === 'mostaza' ? 'mostaza-400 text-ciruela-950' : ($tono === 'jade' ? 'jade-600 text-white' : 'ciruela-600 text-white') ?> px-2 py-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest"><?= $c['turno'] ? 'Turno' : 'Hora' ?></span><span class="font-display text-2xl font-extrabold"><?= $c['turno'] ? (int) $c['turno'] : e(substr($c['inicio'], 11, 5)) ?></span></div>
+            <div class="flex w-20 shrink-0 flex-col items-center justify-center <?= $tono === 'mostaza' ? 'bg-mostaza-400 text-ciruela-950' : ($tono === 'jade' ? 'bg-jade-600 text-white' : 'bg-ciruela-600 text-white') ?> px-2 py-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest"><?= $c['turno'] ? 'Turno' : 'Hora' ?></span><span class="font-display text-2xl font-extrabold"><?= $c['turno'] ? (int) $c['turno'] : e(substr($c['inicio'], 11, 5)) ?></span></div>
             <div class="perforado min-w-0 flex-1 px-3 py-2 text-left">
               <p class="truncate font-bold"><?= e($c['paciente']) ?></p>
               <p class="truncate text-xs text-slate-600"><?= e(substr($c['inicio'], 11, 5)) ?> · <?= e($c['doctor']) ?> · <?= e($c['consultorio']) ?></p>
