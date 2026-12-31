@@ -17,5 +17,7 @@
   document.getElementById('b-ir').addEventListener('click', (e) => { e.preventDefault(); buscar(); });
   esp.addEventListener('change', buscar);
   document.querySelectorAll('[data-esp]').forEach((a) => a.addEventListener('click', () => { esp.value = a.dataset.esp; buscar(); }));
+  const pedida = new URLSearchParams(location.search).get('esp');
+  if (pedida && [...esp.options].some((o) => o.value === pedida)) esp.value = pedida;
   buscar();
 })();
