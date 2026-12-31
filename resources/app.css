@@ -6,6 +6,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
   body { @apply font-sans text-tinta antialiased; }
   h1, h2, h3 { @apply font-display; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-ciruela-500; }
