@@ -26,7 +26,7 @@ final class Ilustracion
             . '<ellipse cx="100" cy="118" rx="80" ry="7" fill="#3d2054" opacity=".12"/>'
             . self::{$escena}()
             . '</svg>'
-            . '<span class="absolute -right-1 top-0 grid h-11 w-11 animate-flota place-items-center rounded-2xl bg-white text-ciruela-700 shadow-lg ring-2 ring-mostaza-300">' . icono($icono, 'h-6 w-6') . '</span>'
+            . '<span class="absolute -right-3 bottom-1 grid h-11 w-11 animate-flota place-items-center rounded-2xl bg-white text-ciruela-700 shadow-lg ring-2 ring-mostaza-300">' . icono($icono, 'h-6 w-6') . '</span>'
             . '</div>';
     }
 
