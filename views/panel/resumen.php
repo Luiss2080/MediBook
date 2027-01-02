@@ -7,7 +7,7 @@ $primero = explode(' ', preg_replace('/^(Dra?\.)\s+/', '', $usuario['nombre']))[
 $titulos = ['admin' => 'Panel de control', 'recepcion' => 'Recepción de hoy', 'doctor' => 'Mi consulta de hoy', 'paciente' => 'Mi cuaderno de turnos'];
 $subs = ['admin' => 'Citas, caja y equipo de toda la clínica en una vista.', 'recepcion' => 'Quién llega, quién espera y qué cobrar, al instante.', 'doctor' => 'Tu agenda, tus pacientes en sala y tus recetas.', 'paciente' => 'Tus próximas citas, tus pagos y tu historial.'];
 $acciones = '<a href="/panel/reservar" class="btn-mostaza">' . icono('calendar-plus', 'h-4 w-4') . ($rol === 'paciente' ? 'Reservar cita' : 'Nueva cita') . '</a>'
-    . ($rol !== 'paciente' ? '<a href="/panel/sala" class="btn-borde !border-white/40 !bg-white/10 !text-white hover:!bg-white/20">' . icono('armchair', 'h-4 w-4') . 'Sala de turnos</a>' : '');
+    . ($rol !== 'paciente' ? '<a href="/panel/sala" class="btn-borde">' . icono('armchair', 'h-4 w-4') . 'Sala de turnos</a>' : '');
 echo Ui::cabecera($titulos[$rol], 'notebook-tabs', [], $acciones, 'Hola, ' . $primero . '. ' . $subs[$rol], 'Hoy · ' . fecha(date('Y-m-d')));
 echo Ui::cifras($cifras);
 $max = max(1, ...array_column($semana, 'n'));
