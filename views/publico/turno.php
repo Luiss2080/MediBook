@@ -12,6 +12,13 @@ use MediBook\Core\Ui;
       <?= Ui::campo('ci', 'Cédula de identidad', 'text', $ci, 'required maxlength="20" autocomplete="off"', 'id-card') ?>
       <button class="btn-primario sm:col-span-2"><?= icono('search', 'h-4 w-4') ?>Ver mi turno</button></form>
     <?php if ($error): ?><p role="alert" class="rounded-xl bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-700"><?= e($error) ?></p><?php endif; ?>
+    <?php if (!$c): ?>
+      <ol class="mt-6 grid gap-3 sm:grid-cols-3">
+        <?php foreach ([['qr-code', 'Tu código', 'Lo recibes al reservar y también está en tu panel.', 'bg-ciruela-100 text-ciruela-700'], ['armchair', 'Llegas', 'Recepción te da tu número de turno.', 'bg-mostaza-100 text-mostaza-700'], ['bell-ring', 'Sigues la fila', 'Ves cuántos faltan y la espera estimada.', 'bg-jade-100 text-jade-700']] as $i => [$ic, $t, $d, $col]): ?>
+          <li class="boleto animate-subir bg-white p-4 text-center shadow-md" style="animation-delay:<?= $i * 120 ?>ms"><span class="icono-vivo mx-auto grid h-12 w-12 place-items-center rounded-2xl <?= $col ?>"><?= icono($ic, 'h-6 w-6') ?></span><p class="mt-2 font-display text-lg font-extrabold text-ciruela-900"><?= e($t) ?></p><p class="mt-1 text-xs text-slate-600"><?= e($d) ?></p></li>
+        <?php endforeach; ?>
+      </ol>
+    <?php endif; ?>
     <?php if ($c): $espera = isset($c['delante']) ? $c['delante'] * (int) $c['duracion_min'] : null; ?>
       <article class="boleto overflow-hidden bg-white shadow-2xl">
         <div class="bg-gradient-to-r from-ciruela-600 to-ciruela-800 px-6 py-5 text-center text-white"><p class="text-xs font-bold uppercase tracking-widest text-mostaza-300">Hola, <?= e($c['nombres']) ?></p>
