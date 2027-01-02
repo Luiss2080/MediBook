@@ -22,7 +22,7 @@
     "migrar": "php bin/migrar.php",
     "sembrar": "php bin/sembrar.php",
     "lint": "php bin/lint.php",
-    "test": "phpunit",
+    "test": "@php -d opcache.enable_cli=0 vendor/phpunit/phpunit/phpunit",
     "serve": "php -S 127.0.0.1:50450 -t public public/router.php"
   },
   "config": { "optimize-autoloader": true, "sort-packages": true },
