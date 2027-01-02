@@ -21,6 +21,7 @@ $d = get_defined_vars() + ['wa' => \MediBook\Services\Ajustes::get('whatsapp'), 
 <?= Vista::parcial('partials/pie', $d) ?>
 <?= Vista::parcial('partials/mascota', $d) ?>
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/movimiento.js" defer></script>
 <script src="/assets/js/turnos.js" defer></script>
 <script src="/assets/js/inicio.js" defer></script>
 <script src="/assets/js/cabecera.js" defer></script>
