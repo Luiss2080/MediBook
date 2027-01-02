@@ -35,7 +35,7 @@
     const nuevo = !d;
     form.reset();
     $('[name=id]', form).value = nuevo ? '' : d.id;
-    $('[data-f-titulo]', form).textContent = (nuevo ? 'Nuevo ' : (cfg.slug === 'citas' && cfg.rol === 'paciente' ? 'Reprogramar ' : 'Editar ')) + cfg.singular;
+    $('[data-f-titulo]', form).textContent = (nuevo ? (['cita', 'consulta', 'especialidad'].includes(cfg.singular) ? 'Nueva ' : 'Nuevo ') : (cfg.slug === 'citas' && cfg.rol === 'paciente' ? 'Reprogramar ' : 'Editar ')) + cfg.singular;
     $('[data-f-ayuda]', form).textContent = nuevo ? 'Completa los datos y guarda.' : 'Cambia solo lo que haga falta.';
     $$('[data-crea]', form).forEach((w) => {
       const aplica = nuevo ? w.dataset.crea === '1' : w.dataset.edita === '1';
