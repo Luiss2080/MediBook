@@ -30,6 +30,11 @@
   .titulo-seccion { @apply mx-auto mb-12 max-w-2xl text-center; }
   .tarjeta-centro { @apply flex flex-col items-center text-center transition duration-300 hover:-translate-y-1.5 hover:shadow-xl; }
   /* Metáfora propia: cuaderno de turnos. Renglones, espiral y boleto perforado. */
+  .marcador { @apply px-1; background: linear-gradient(transparent 58%, #ffe18a 58% 92%, transparent 92%); background-size: 0 100%; background-repeat: no-repeat; animation: marcar .9s .25s ease-out forwards; }
+  .icono-vivo > svg { animation: latido 2.8s ease-in-out infinite; }
+  .late { animation: late 2.6s ease-in-out infinite; }
+  .crece { transform-box: fill-box; transform-origin: bottom; animation: crece .9s cubic-bezier(.2,.8,.3,1) both; }
+  .mece { transform-box: fill-box; transform-origin: center; animation: mece 4s ease-in-out infinite; }
   .renglones { background-image: repeating-linear-gradient(transparent 0 31px, rgb(102 52 138 / .13) 31px 32px); }
   .espiral { background-image: radial-gradient(circle at 50% 50%, #fbf5e8 0 5px, #3d2054 5.5px 7px, transparent 7.5px); background-size: 100% 28px; background-repeat: repeat-y; }
   .boleto { position: relative; -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; }
@@ -43,10 +48,21 @@
 }
 .js [data-rev] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .js [data-rev].visto { opacity: 1; transform: none; }
+@keyframes marcar { to { background-size: 100% 100%; } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12) rotate(-4deg); } }
+@keyframes late { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes crece { from { transform: scaleY(0); } }
+@keyframes mece { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(2deg); } }
+/* Menú lateral: microanimaciones al pasar el puntero. */
+#lateral nav a > span:first-child { transition: transform .25s ease; }
+#lateral nav a:hover > span:first-child { transform: rotate(-8deg) scale(1.12); }
+#lateral nav li { transition: transform .25s ease; }
+#lateral nav li:hover { transform: translateX(3px); }
 .lateral-plegado .con-lateral { padding-left: 0; }
 .lateral-plegado #lateral { transform: translateX(-100%); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .marcador { background-size: 100% 100% !important; }
   .js [data-rev] { opacity: 1 !important; transform: none !important; }
 }
 @media print { .no-print { display: none !important; } body { background: #fff; } }
