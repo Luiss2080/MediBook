@@ -1,4 +1,6 @@
 <?php
+use MediBook\Core\Auth;
+use MediBook\Core\Ilustracion;
 use MediBook\Core\Vista;
 use MediBook\Http\Menu;
 
@@ -32,12 +34,23 @@ $grupos = Menu::grupos();
         <span data-flecha aria-hidden="true" class="absolute -top-2 z-10 h-4 w-4 -translate-x-1/2 rotate-45 rounded-sm bg-mostaza-400"></span>
         <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-6">
           <div class="pointer-events-none absolute inset-0 renglones opacity-40"></div>
-          <div class="relative grid gap-3 <?= $n >= 4 ? 'grid-cols-4' : 'grid-cols-3' ?>">
+          <p class="relative mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-ciruela-600"><?= icono($g['icono'], 'h-4 w-4') ?><?= e($g['titulo']) ?><span class="rounded-full bg-mostaza-200 px-2 py-0.5 text-ciruela-900"><?= $n ?></span></p>
+          <div class="relative grid grid-cols-[1fr_19rem] gap-5">
+          <div class="grid content-start gap-2 <?= $n >= 4 ? 'grid-cols-2' : 'grid-cols-1' ?>">
             <?php foreach ($g['items'] as $it): ?>
-              <a href="<?= e($it['u']) ?>" class="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition hover:border-mostaza-300 hover:bg-mostaza-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mostaza-500">
+              <a href="<?= e($it['u']) ?>" data-prev-t="<?= e($it['t']) ?>" data-prev-d="<?= e($it['d']) ?>" data-prev-x="<?= e($it['x'] ?? '') ?>" class="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition hover:border-mostaza-300 hover:bg-mostaza-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mostaza-500">
                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ciruela-100 text-ciruela-700 transition group-hover:bg-ciruela-700 group-hover:text-mostaza-300"><?= icono($it['i'], 'h-5 w-5') ?></span>
                 <span class="min-w-0"><span class="block text-sm font-extrabold text-ciruela-900"><?= e($it['t']) ?></span><span class="line-clamp-2 text-xs text-slate-600"><?= e($it['d']) ?></span></span></a>
             <?php endforeach; ?>
+          </div>
+          <?php $p = $g['items'][0]; ?>
+          <aside data-previa class="boleto flex flex-col items-center rounded-2xl bg-gradient-to-br from-ciruela-700 to-ciruela-950 p-4 text-center text-white" aria-live="polite">
+            <span class="rounded-2xl bg-papel px-2"><?= Ilustracion::de($p['i']) ?></span>
+            <p data-previa-t class="mt-3 font-display text-lg font-extrabold"><?= e($p['t']) ?></p>
+            <p data-previa-d class="mt-1 text-xs text-ciruela-100"><?= e($p['d']) ?></p>
+            <p data-previa-x class="mt-2 rounded-full bg-mostaza-400 px-3 py-1 text-xs font-extrabold text-ciruela-950 empty:hidden"><?= e($p['x'] ?? '') ?></p>
+            <a data-previa-a href="<?= e($p['u']) ?>" class="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-mostaza-300 hover:underline">Abrir<?= icono('arrow-right', 'h-3.5 w-3.5') ?></a>
+          </aside>
           </div>
           <div class="relative mt-4 flex items-center justify-between gap-4 rounded-2xl bg-ciruela-900 px-5 py-3 text-sm text-ciruela-100"><p class="flex items-center gap-2"><?= icono('ticket', 'h-4 w-4 text-mostaza-300') ?>Toma tu boleto de horario libre: sin filas ni llamadas.</p><a href="/#buscar" class="btn-primario !py-2 !text-xs">Reservar cita<?= icono('arrow-right', 'h-3.5 w-3.5') ?></a></div>
         </div>
