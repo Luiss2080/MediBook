@@ -59,7 +59,8 @@ final class Tabla
     private static function boton(string $tono, string $icono, string $texto, string $attrs = ''): string
     {
         $c = ['ver' => 'bg-ciruela-100 text-ciruela-800 hover:bg-ciruela-200', 'ed' => 'bg-mostaza-100 text-mostaza-700 hover:bg-mostaza-200', 'bo' => 'bg-red-100 text-red-700 hover:bg-red-200', 'ok' => 'bg-jade-100 text-jade-800 hover:bg-jade-200'][$tono];
-        return '<button type="button" ' . $attrs . ' class="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition ' . $c . '">' . icono($icono, 'h-3.5 w-3.5') . $texto . '</button>';
+        $tipo = str_contains($attrs, 'type=') ? '' : 'type="button" ';
+        return '<button ' . $tipo . $attrs . ' class="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition ' . $c . '">' . icono($icono, 'h-3.5 w-3.5') . $texto . '</button>';
     }
 
     private static function form(string $url, string $btn, string $confirmar, string $titulo, string $botonTxt, bool $peligro = true, array $extra = []): string
