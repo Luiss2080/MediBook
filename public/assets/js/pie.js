@@ -16,6 +16,14 @@
   document.querySelectorAll('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copiar); b.title = '¡Copiado!'; b.setAttribute('aria-label', 'Correo copiado'); } catch { /* sin permiso */ }
   }));
+  const aviso = document.getElementById('cookies');
+  if (aviso && !localStorage.getItem('medibook.cookies')) aviso.hidden = false;
+  aviso?.querySelector('[data-cookies-ok]').addEventListener('click', () => { localStorage.setItem('medibook.cookies', '1'); aviso.hidden = true; });
+  /* Los botones flotantes no tapan el pie: se retiran mientras está a la vista (si el chat no está abierto). */
+  const pie = document.getElementById('pie');
+  if (pie && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([x]) => document.querySelectorAll('[data-flotante]').forEach((f) => f.classList.toggle('flotante-oculto', x.isIntersecting)), { rootMargin: '0px 0px -120px 0px' }).observe(pie);
+  }
   document.querySelector('[data-subir]')?.addEventListener('click', () => scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' }));
   const estado = document.getElementById('pie-estado');
   if (estado) {
