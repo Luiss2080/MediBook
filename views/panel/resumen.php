@@ -1,7 +1,9 @@
 <?php
+use MediBook\Core\Graficos;
 use MediBook\Core\Ui;
+use MediBook\Core\Vista;
 
-/** @var array $usuario @var array $cifras @var array $semana @var array $citas */
+/** @var array $usuario @var array $cifras @var array $semana @var array $citas @var array $reparto @var ?string $proximo */
 $rol = $usuario['rol'];
 $primero = explode(' ', preg_replace('/^(Dra?\.)\s+/', '', $usuario['nombre']))[0];
 $titulos = ['admin' => 'Panel de control', 'recepcion' => 'Recepción de hoy', 'doctor' => 'Mi consulta de hoy', 'paciente' => 'Mi cuaderno de turnos'];
@@ -11,35 +13,41 @@ $acciones = '<a href="/panel/reservar" class="btn-mostaza">' . icono('calendar-p
 echo Ui::cabecera($titulos[$rol], 'notebook-tabs', [], $acciones, 'Hola, ' . $primero . '. ' . $subs[$rol], 'Hoy · ' . fecha(date('Y-m-d')));
 echo Ui::cifras($cifras);
 $max = max(1, ...array_column($semana, 'n'));
+$tarjeta = 'rounded-3xl border border-ciruela-100 bg-white p-5 shadow-sm';
+$titulo = fn (string $ante, string $t, string $ic) => '<div class="flex items-center justify-between gap-3 border-b-2 border-dashed border-ciruela-100 pb-3"><div><p class="text-xs font-extrabold uppercase tracking-widest text-jade-700">' . e($ante) . '</p><h2 class="font-display text-xl font-extrabold text-ciruela-900">' . e($t) . '</h2></div><span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ciruela-500 to-ciruela-800 text-mostaza-300 shadow">' . icono($ic, 'h-5 w-5') . '</span></div>';
+$agendaTitulo = $rol === 'paciente' ? 'Tus próximas citas' : ($proximo ? 'Lo que viene' : 'Agenda de hoy');
 ?>
-<div class="grid items-stretch gap-5 lg:grid-cols-5">
-  <section class="rounded-2xl border border-ciruela-100 bg-white p-5 shadow-sm lg:col-span-3">
-    <h2 class="flex items-center justify-center gap-2 text-center font-display text-xl font-extrabold"><?= icono('ticket', 'h-5 w-5 text-mostaza-600') ?><?= $rol === 'paciente' ? 'Tus próximas citas' : 'Agenda de hoy' ?></h2>
+<div class="grid items-stretch gap-5 lg:grid-cols-3">
+  <section class="<?= $tarjeta ?> flex flex-col lg:col-span-2">
+    <?= $titulo($proximo ? 'Hoy no hay citas · próximo día: ' . fecha($proximo) : 'Agenda', $agendaTitulo, 'ticket') ?>
     <?php if (!$citas): ?>
-      <?= Ui::vacio($rol === 'paciente' ? 'Aún no tienes citas próximas' : 'Hoy no hay citas en tu agenda', $rol === 'paciente' ? 'Reserva con el buscador de horarios libres.' : 'Cuando se reserve una cita aparecerá aquí.', '<a href="/panel/reservar" class="btn-primario mt-2">' . icono('calendar-plus', 'h-4 w-4') . 'Reservar cita</a>') ?>
+      <?= Ui::vacio($rol === 'paciente' ? 'Aún no tienes citas próximas' : 'No hay citas por venir', $rol === 'paciente' ? 'Reserva con el buscador de horarios libres.' : 'Cuando se reserve una cita aparecerá aquí.', '<a href="/panel/reservar" class="btn-primario mt-2">' . icono('calendar-plus', 'h-4 w-4') . 'Reservar cita</a>') ?>
     <?php else: ?>
-      <ul class="mt-4 space-y-3">
-        <?php foreach ($citas as $c): ?>
-          <li class="boleto flex items-stretch overflow-hidden bg-papel shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <ul class="mt-4 grid content-start gap-3 xl:grid-cols-2">
+        <?php foreach ($citas as $i => $c): ?>
+          <li data-rev style="transition-delay:<?= $i * 60 ?>ms" class="boleto flex items-stretch overflow-hidden bg-papel shadow-sm hover:shadow-md">
             <div class="flex w-24 shrink-0 flex-col items-center justify-center bg-ciruela-600 px-2 py-3 text-center text-white"><span class="text-[10px] font-bold uppercase tracking-widest text-mostaza-300"><?= $c['turno'] ? 'Turno' : e(substr(fecha($c['inicio']), 0, -5)) ?></span><span class="font-display text-2xl font-extrabold"><?= $c['turno'] ? (int) $c['turno'] : e(substr($c['inicio'], 11, 5)) ?></span></div>
-            <div class="perforado flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 px-4 py-3 text-left">
-              <div class="min-w-0"><p class="truncate font-bold"><?= e($rol === 'paciente' ? $c['doctor'] : $c['paciente']) ?></p><p class="truncate text-xs text-slate-600"><?= e(substr($c['inicio'], 11, 5)) ?> · <?= e($c['especialidad']) ?> · <?= e($c['consultorio']) ?></p></div>
+            <div class="perforado flex min-w-0 flex-1 flex-col items-start gap-1 px-4 py-3">
+              <p class="w-full truncate font-bold"><?= e($rol === 'paciente' ? $c['doctor'] : $c['paciente']) ?></p><p class="w-full truncate text-xs text-slate-600"><?= e(substr($c['inicio'], 11, 5)) ?> · <?= e($c['especialidad']) ?> · <?= e($c['consultorio']) ?></p>
               <?= Ui::estado($c['estado']) ?>
             </div>
           </li>
         <?php endforeach; ?>
       </ul>
-      <p class="mt-4 text-center"><a href="/panel/citas" class="inline-flex items-center gap-1 text-sm font-bold text-ciruela-700 underline"><?= icono('arrow-right', 'h-4 w-4') ?>Ver todas las citas</a></p>
+      <p class="mt-auto pt-4 text-center"><a href="/panel/citas" class="inline-flex items-center gap-1 text-sm font-bold text-ciruela-700 underline"><?= icono('arrow-right', 'h-4 w-4') ?>Ver todas las citas</a></p>
     <?php endif; ?>
   </section>
-  <section class="flex flex-col rounded-2xl border border-ciruela-100 bg-white p-5 shadow-sm lg:col-span-2">
-    <h2 class="flex items-center justify-center gap-2 text-center font-display text-xl font-extrabold"><?= icono('chart-column', 'h-5 w-5 text-jade-600') ?>Los próximos 7 días</h2>
-    <p class="text-center text-sm text-slate-600">Citas vigentes por día<?= $rol === 'paciente' ? ' (las tuyas)' : '' ?>.</p>
-    <div class="mt-4 flex flex-1 items-end justify-between gap-2 rounded-xl bg-papel p-4 renglones" style="min-height:13rem" role="img" aria-label="Citas por día en la próxima semana">
+  <section class="<?= $tarjeta ?> flex flex-col">
+    <?= $titulo('Últimos y próximos 30 días', $rol === 'paciente' ? 'Tus consultas' : 'Qué se atiende', 'layers') ?>
+    <div class="mt-4 flex-1"><?= $reparto ? Graficos::anillo($reparto, 'citas') : Ui::vacio('Sin citas en este periodo', 'El reparto aparecerá con la primera reserva.') ?></div>
+  </section>
+  <section class="<?= $tarjeta ?> flex flex-col lg:col-span-3">
+    <?= $titulo('Movimiento', 'Los próximos 7 días' . ($rol === 'paciente' ? ' (tus citas)' : ''), 'chart-column') ?>
+    <div class="renglones mt-4 flex h-52 items-end justify-between gap-2 rounded-2xl bg-papel p-4" role="img" aria-label="Citas por día en la próxima semana">
       <?php foreach ($semana as $i => $d): ?>
         <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
           <span class="text-xs font-extrabold text-ciruela-800"><?= (int) $d['n'] ?></span>
-          <span class="w-full max-w-[2.5rem] rounded-t-lg <?= $i === 0 ? 'bg-mostaza-400' : 'bg-ciruela-500' ?> transition-all duration-700" style="height:<?= max(4, (int) round($d['n'] * 100 / $max)) ?>%"></span>
+          <span class="barra-sube w-full max-w-[3.5rem] rounded-t-xl <?= ['bg-ciruela-500', 'bg-mostaza-400', 'bg-jade-500'][$i % 3] ?>" style="height:<?= max(4, (int) round($d['n'] * 100 / $max)) ?>%;animation-delay:<?= $i * 80 ?>ms"></span>
           <span class="whitespace-nowrap text-[11px] font-bold text-slate-600"><?= e($d['dia']) ?></span>
         </div>
       <?php endforeach; ?>
