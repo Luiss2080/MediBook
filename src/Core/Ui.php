@@ -85,9 +85,9 @@ final class Ui
             . ($imprimir ? '<a href="' . e($imprimir) . '" class="btn-borde !px-3 !py-2 !text-xs">' . icono('file-spreadsheet', 'h-4 w-4') . 'CSV</a>' : '') . '</div></div>';
     }
 
-    public static function vacio(string $titulo, string $texto, string $accion = ''): string
+    public static function vacio(string $titulo, string $texto, string $accion = '', string $icono = 'notebook-pen'): string
     {
-        return '<div class="flex flex-col items-center gap-3 px-6 py-14 text-center"><span class="grid h-20 w-20 place-items-center rounded-full bg-mostaza-100 text-mostaza-700 animate-flota">' . icono('notebook-pen', 'h-9 w-9') . '</span>'
+        return '<div class="flex flex-col items-center gap-3 px-6 py-10 text-center">' . Ilustracion::de($icono)
             . '<h3 class="font-display text-xl font-extrabold">' . e($titulo) . '</h3><p class="max-w-sm text-sm text-slate-600">' . e($texto) . '</p>' . $accion . '</div>';
     }
 
