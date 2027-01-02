@@ -6,6 +6,7 @@ namespace MediBook\Http;
 use MediBook\Core\Peticion;
 use MediBook\Core\Respuesta;
 use MediBook\Services\Agenda;
+use MediBook\Services\Chequeo;
 
 /** Datos públicos de agenda: solo horarios y doctores visibles en la web. */
 final class ApiController extends Base
@@ -13,6 +14,11 @@ final class ApiController extends Base
     public static function horarios(Peticion $p): Respuesta
     {
         return Respuesta::json(['horarios' => Agenda::horarios($p->entero('doctor'), $p->texto('fecha'))]);
+    }
+
+    public static function chequeo(Peticion $p): Respuesta
+    {
+        return Respuesta::json(Chequeo::cotizar(array_slice(explode(',', $p->texto('ids')), 0, 20)));
     }
 
     public static function buscar(Peticion $p): Respuesta
