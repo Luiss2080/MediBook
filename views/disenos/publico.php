@@ -17,14 +17,18 @@ $d = get_defined_vars() + ['wa' => \MediBook\Services\Ajustes::get('whatsapp'), 
 </head>
 <body class="bg-papel">
 <?= Vista::parcial('partials/cabecera', $d) ?>
+<?php if (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) !== '/'): ?><?= Vista::parcial('partials/migas', $d) ?><?php endif; ?>
 <?= $contenido ?>
 <?= Vista::parcial('partials/pie', $d) ?>
 <?= Vista::parcial('partials/mascota', $d) ?>
+<?= Vista::parcial('partials/buscador') ?>
+<?= Vista::parcial('partials/cookies') ?>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/movimiento.js" defer></script>
 <script src="/assets/js/turnos.js" defer></script>
 <script src="/assets/js/inicio.js" defer></script>
 <script src="/assets/js/cabecera.js" defer></script>
+<script src="/assets/js/buscador.js" defer></script>
 <script src="/assets/js/pie.js" defer></script>
 <script src="/assets/js/chat.js" defer></script>
 <script src="/assets/js/whatsapp.js" defer></script>
