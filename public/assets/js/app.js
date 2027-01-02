@@ -81,14 +81,6 @@
     $('#velo')?.classList.toggle('hidden', cerrado);
   }));
   $('#velo')?.addEventListener('click', () => { lateral.classList.add('-translate-x-full'); $('#velo').classList.add('hidden'); });
-  /* «Necesito…» abre WhatsApp con el texto escrito (la CSP no permite enviar el formulario fuera del sitio). */
-  document.addEventListener('submit', (ev) => {
-    const f = ev.target.closest('form[data-wa]');
-    if (!f) return;
-    ev.preventDefault();
-    const t = (new FormData(f).get('necesito') || '').toString().trim();
-    window.open('https://wa.me/' + (f.dataset.wa || '59170000000') + '?text=' + encodeURIComponent('Hola, quiero ' + (t || 'información') + ' (consulta desde la web de MediBook).'), '_blank', 'noopener');
-  });
   /* Aparición suave al desplazarse (con movimiento reducido todo se ve de inmediato). */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js');
@@ -112,7 +104,7 @@
   /* Acciones del panel: copiar enlace e imprimir. */
   document.addEventListener('click', (ev) => {
     const c = ev.target.closest('[data-copiar]');
-    if (c) { navigator.clipboard?.writeText(location.href); const t = c.lastChild; const o = t.textContent; t.textContent = '¡Copiado!'; setTimeout(() => { t.textContent = o; }, 1500); }
+    if (c && !c.dataset.copiar) { navigator.clipboard?.writeText(location.href); const t = c.lastChild; const o = t.textContent; t.textContent = '¡Copiado!'; setTimeout(() => { t.textContent = o; }, 1500); }
     if (ev.target.closest('[data-imprimir]')) window.print();
   });
 
