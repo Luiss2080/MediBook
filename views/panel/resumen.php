@@ -28,7 +28,7 @@ $agendaTitulo = $rol === 'paciente' ? 'Tus próximas citas' : ($proximo ? 'Lo qu
     <?php else: ?>
       <ul class="mt-4 grid content-start gap-3 xl:grid-cols-2">
         <?php foreach ($citas as $i => $c): ?>
-          <li data-rev style="transition-delay:<?= $i * 60 ?>ms" class="boleto flex items-stretch overflow-hidden bg-papel shadow-sm hover:shadow-md">
+          <li style="animation-delay:<?= $i * 60 ?>ms" class="boleto animate-subir flex items-stretch overflow-hidden bg-papel shadow-sm hover:shadow-md">
             <div class="flex w-24 shrink-0 flex-col items-center justify-center bg-ciruela-600 px-2 py-3 text-center text-white"><span class="text-[10px] font-bold uppercase tracking-widest text-mostaza-300"><?= $c['turno'] ? 'Turno' : e(substr(fecha($c['inicio']), 0, -5)) ?></span><span class="font-display text-2xl font-extrabold"><?= $c['turno'] ? (int) $c['turno'] : e(substr($c['inicio'], 11, 5)) ?></span></div>
             <div class="perforado flex min-w-0 flex-1 flex-col items-start gap-1 px-4 py-3">
               <p class="w-full truncate font-bold"><?= e($rol === 'paciente' ? $c['doctor'] : $c['paciente']) ?></p><p class="w-full truncate text-xs text-slate-600"><?= e(substr($c['inicio'], 11, 5)) ?> · <?= e($c['especialidad']) ?> · <?= e($c['consultorio']) ?></p>
@@ -47,6 +47,9 @@ $agendaTitulo = $rol === 'paciente' ? 'Tus próximas citas' : ($proximo ? 'Lo qu
   </section>
   <section class="<?= $tarjeta ?> flex flex-col lg:col-span-3">
     <?= $titulo('Movimiento', 'Los próximos 7 días' . ($rol === 'paciente' ? ' (tus citas)' : ''), 'chart-column') ?>
+    <?php if (!array_sum(array_column($semana, 'n'))): ?>
+      <?= Ui::vacio('Semana libre', 'No hay citas en los próximos 7 días.', '', 'calendar-days') ?>
+    <?php else: ?>
     <div class="renglones mt-4 flex h-52 items-end justify-between gap-2 rounded-2xl bg-papel p-4" role="img" aria-label="Citas por día en la próxima semana">
       <?php foreach ($semana as $i => $d): ?>
         <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
@@ -56,5 +59,6 @@ $agendaTitulo = $rol === 'paciente' ? 'Tus próximas citas' : ($proximo ? 'Lo qu
         </div>
       <?php endforeach; ?>
     </div>
+    <?php endif; ?>
   </section>
 </div>
