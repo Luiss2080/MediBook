@@ -2,7 +2,7 @@
 use MediBook\Core\Ui;
 
 /** @var array $col @var bool $puede */
-echo Ui::cabecera('Sala de turnos', 'armchair', [['Atención', '/panel']], '<span class="chip bg-white/15 text-white">' . icono('refresh-cw', 'h-3.5 w-3.5') . 'Se actualiza cada minuto</span>', 'Cada paciente que llega recibe un número de turno. La espera es una estimación según la duración de cada consulta.', 'Atención · hoy');
+echo Ui::cabecera('Sala de turnos', 'armchair', [['Atención', '/panel']], '<span class="chip bg-jade-100 text-jade-800">' . icono('refresh-cw', 'h-3.5 w-3.5') . 'Se actualiza cada minuto</span>', 'Cada paciente que llega recibe un número de turno. La espera es una estimación según la duración de cada consulta.', 'Atención · hoy');
 $cols = [
     'llegar' => ['Por llegar', 'clock', 'mostaza', 'Citas de hoy que aún no llegaron'],
     'sala' => ['En sala de espera', 'armchair', 'ciruela', 'Ya tienen su turno'],
