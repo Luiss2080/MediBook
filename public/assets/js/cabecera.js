@@ -32,6 +32,17 @@
 
   const caj = document.getElementById('cajon');
   const abrirBtn = document.querySelector('[data-menu-publico]');
+  const cuenta = document.getElementById('cuenta');
+  document.addEventListener('click', (e) => { if (cuenta && !cuenta.contains(e.target)) cuenta.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cuenta) cuenta.open = false; });
+  /* Foco atrapado dentro del menú móvil. */
+  caj?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$('a,button', caj).filter((x) => x.offsetParent);
+    const borde = e.shiftKey ? f[0] : f[f.length - 1];
+    if (document.activeElement === borde) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+  });
+  $$('#cajon [data-abrir-buscador]').forEach((b) => b.addEventListener('click', () => cajon(false)));
   function cajon(abrir) {
     if (!caj) return;
     caj.hidden = !abrir; abrirBtn.setAttribute('aria-expanded', String(abrir));
