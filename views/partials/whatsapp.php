@@ -28,5 +28,5 @@ $consultas = [
       <button type="submit" disabled class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#25D366] text-ciruela-950 transition hover:scale-105 disabled:opacity-40" aria-label="Abrir WhatsApp con este mensaje"><?= icono('send', 'h-4 w-4') ?></button>
     </form>
   </section>
-  <button type="button" id="wa-boton" aria-expanded="false" aria-controls="wa-ventana" class="fixed bottom-4 right-4 z-[65] grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-white shadow-xl ring-4 ring-white transition hover:-translate-y-1 sm:h-[68px] sm:w-[68px]" aria-label="Escribir por WhatsApp (número de ejemplo)" title="WhatsApp (número de ejemplo)"><?= icono('red-whatsapp', 'h-7 w-7') ?></button>
+  <button type="button" id="wa-boton" aria-expanded="false" aria-controls="wa-ventana" data-flotante class="fixed bottom-4 right-4 z-[65] grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-white shadow-xl ring-4 ring-white transition hover:-translate-y-1 sm:h-[68px] sm:w-[68px]" aria-label="Escribir por WhatsApp (número de ejemplo)" title="WhatsApp (número de ejemplo)"><?= icono('red-whatsapp', 'h-7 w-7') ?></button>
 </div>
