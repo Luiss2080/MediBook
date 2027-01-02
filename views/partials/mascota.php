@@ -47,5 +47,5 @@ $wapp = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero reservar 
       <button type="button" data-saludo-cerrar class="grid h-6 w-6 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100" aria-label="Cerrar saludo"><?= icono('x', 'h-3.5 w-3.5') ?></button>
     </div>
   </div>
-  <a href="<?= e($wapp) ?>" target="_blank" rel="noopener noreferrer" class="group fixed bottom-4 right-4 z-[65] flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-xl ring-4 ring-white transition hover:-translate-y-1 sm:h-[68px] sm:w-[68px] sm:justify-center sm:p-0" aria-label="Escribir por WhatsApp (número de ejemplo)" title="WhatsApp (número de ejemplo)"><?= icono('red-whatsapp', 'h-7 w-7') ?></a>
 </div>
+<?= Vista::parcial('partials/whatsapp', ['wa' => $wa]) ?>
