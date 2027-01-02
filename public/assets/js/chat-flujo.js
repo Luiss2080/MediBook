@@ -15,21 +15,26 @@
       });
       bajar();
     };
-    const resumen = (p) => {
-      burbuja('bot', 'Este es tu pedido. Cámbialo si quieres y envíalo a recepción.');
+    const tarjeta = (texto) => {
       const c = caja(); c.className = 'space-y-2 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-jade-200 animate-subir';
       const t = document.createElement('textarea');
       t.rows = 4; t.className = 'campo !text-sm'; t.setAttribute('aria-label', 'Resumen de tu pedido');
-      t.value = `Hola, quiero una cita de ${p.esp}.\nPrefiero: ${p.momento}.\nNombre: ${p.nombre}.`;
+      t.value = texto;
       const a = document.createElement('a');
       a.className = 'flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-extrabold text-ciruela-950';
       a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Enviar a recepción por WhatsApp';
-      const enlazar = () => { a.href = `https://wa.me/${numero}?text=${encodeURIComponent(t.value)}`; };
+      const enlazar = () => { sessionStorage.setItem('mb-pedido', t.value); a.href = `https://wa.me/${numero}?text=${encodeURIComponent(t.value)}`; };
       t.addEventListener('input', enlazar); enlazar();
       c.append(t, a); bajar();
     };
+    const resumen = (p) => {
+      burbuja('bot', 'Este es tu pedido. Cámbialo si quieres y envíalo a recepción.');
+      tarjeta(`Hola, quiero una cita de ${p.esp}.\nPrefiero: ${p.momento}.\nNombre: ${p.nombre}.`);
+    };
     return {
+      restaurar() { const t = sessionStorage.getItem('mb-pedido'); if (t) tarjeta(t); },
       empezar() {
+        sessionStorage.removeItem('mb-pedido');
         msgs.querySelectorAll('[data-flujo]').forEach((x) => x.remove());
         const p = {};
         burbuja('bot', 'Armemos tu pedido en tres pasos. ¿Qué especialidad buscas?');
