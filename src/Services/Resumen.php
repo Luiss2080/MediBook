@@ -62,14 +62,14 @@ final class Resumen
                         self::t('Cobros de hoy', '<span class="monto">' . Dinero::fmt($deuda) . '</span>', 'wallet-cards', 'jade', 'pago simulado', 'pendientes de pacientes en sala'),
                     ];
                 }
-                $cobrado = (float) Db::valor("SELECT COALESCE(SUM(monto),0) FROM cobros WHERE estado = 'pagado' AND pagado_en >= $mes");
+                $cobrado = (float) Db::valor("SELECT COALESCE(SUM(monto),0) FROM cobros WHERE estado = 'pagado' AND pagado_en >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
                 $asis = self::n("SELECT COUNT(*) FROM citas WHERE estado = 'atendida' AND inicio >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) AND inicio < NOW()");
                 $falt = self::n("SELECT COUNT(*) FROM citas WHERE estado = 'no_asistio' AND inicio >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
                 $nuevos = self::n("SELECT COUNT(*) FROM pacientes WHERE creado >= $mes");
                 $pac = self::n('SELECT COUNT(*) FROM pacientes');
                 return [
                     self::t('Citas de hoy', (string) $hoy, 'calendar-check', 'ciruela', "$hecho atendidas", 'en toda la clínica', Ui::pct($hecho, $hoy)),
-                    self::t('Cobrado del mes', '<span class="monto">' . Dinero::fmt($cobrado) . '</span>', 'wallet-cards', 'jade', 'pago simulado', 'consultas ya pagadas'),
+                    self::t('Cobrado en 30 días', '<span class="monto">' . Dinero::fmt($cobrado) . '</span>', 'wallet-cards', 'jade', 'pago simulado', 'consultas ya pagadas'),
                     self::t('Pacientes', (string) $pac, 'users-round', 'mostaza', "$nuevos nuevos", 'fichas registradas', Ui::pct($nuevos, $pac)),
                     self::t('Asistencia', Ui::pct($asis, $asis + $falt) . '%', 'badge-check', 'rojo', "$falt faltas", 'en los últimos 30 días', Ui::pct($asis, $asis + $falt)),
                 ];
