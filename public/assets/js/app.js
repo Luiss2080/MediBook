@@ -94,6 +94,8 @@
     document.documentElement.classList.add('js');
     const ob = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('visto'); ob.unobserve(x.target); } }), { threshold: 0.12 });
     $$('[data-rev]').forEach((el) => ob.observe(el));
+    /* Respaldo: nada animado puede quedar invisible. */
+    setTimeout(() => $$('[data-rev]').forEach((el) => el.classList.add('visto')), 2500);
   }
   /* Los selectores de los listados aplican el filtro al cambiar. */
   document.addEventListener('change', (e) => { if (e.target.matches('select[data-auto]') && e.target.form) e.target.form.submit(); });
