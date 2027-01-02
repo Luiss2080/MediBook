@@ -68,6 +68,8 @@ $faq = [
   </div>
 </section>
 
+<?= Vista::parcial('partials/chequeo', ['esp' => $esp, 'wa' => $wa]) ?>
+
 <section class="relative overflow-hidden bg-jade-50 px-6 py-20">
   <div class="pointer-events-none absolute inset-0 fondo-cruces"></div>
   <div class="relative mx-auto max-w-5xl"><div class="titulo-seccion"><span class="chip bg-jade-100 text-jade-800"><?= icono('list-checks', 'h-3.5 w-3.5') ?>Así funciona</span><h2 class="mt-3 font-display text-4xl font-extrabold text-ciruela-900">Tres pasos y <span class="text-jade-600">listo</span></h2></div>
