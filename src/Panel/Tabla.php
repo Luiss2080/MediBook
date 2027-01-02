@@ -51,7 +51,7 @@ final class Tabla
             foreach ($mod['columnas'] as $c) {
                 $h .= '<td class="td" data-label="' . e($c['l']) . '">' . Presentar::celda($c, $f) . '</td>';
             }
-            $h .= '<td class="td td-acciones" data-label="Acciones"><div class="mx-auto flex max-w-[11.5rem] flex-wrap items-center justify-center gap-1">' . self::botones($mod, $f, $u, $puedeE, $puedeB) . '</div></td></tr>';
+            $h .= '<td class="td td-acciones" data-label="Acciones"><div class="mx-auto flex max-w-[15rem] flex-wrap items-center justify-center gap-1">' . self::botones($mod, $f, $u, $puedeE, $puedeB) . '</div></td></tr>';
         }
         return $h . '</tbody></table></div></div>';
     }
