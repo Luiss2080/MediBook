@@ -32,7 +32,7 @@ $grupos = Menu::grupos();
         <span data-flecha aria-hidden="true" class="absolute -top-2 z-10 h-4 w-4 -translate-x-1/2 rotate-45 rounded-sm bg-mostaza-400"></span>
         <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-6">
           <div class="pointer-events-none absolute inset-0 renglones opacity-40"></div>
-          <div class="relative grid gap-3 <?= $n > 4 ? 'grid-cols-4' : 'grid-cols-3' ?>">
+          <div class="relative grid gap-3 <?= $n >= 4 ? 'grid-cols-4' : 'grid-cols-3' ?>">
             <?php foreach ($g['items'] as $it): ?>
               <a href="<?= e($it['u']) ?>" class="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition hover:border-mostaza-300 hover:bg-mostaza-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mostaza-500">
                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ciruela-100 text-ciruela-700 transition group-hover:bg-ciruela-700 group-hover:text-mostaza-300"><?= icono($it['i'], 'h-5 w-5') ?></span>
