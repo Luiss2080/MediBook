@@ -11,7 +11,7 @@ $puedeC = Registro::puede($mod, $rol, 'c');
 $q = $_GET;
 $acciones = '<a href="' . e(Tabla::url($base, [])) . '" class="btn-borde !border-white/40 !bg-white/10 !text-white hover:!bg-white/20">' . icono('refresh-cw', 'h-4 w-4') . 'Actualizar</a>'
     . ($mod['slug'] === 'notificaciones' ? '<form method="post" action="/panel/notificaciones/leer">' . csrf() . '<button class="btn-mostaza">' . icono('check', 'h-4 w-4') . 'Marcar todo como leído</button></form>' : '')
-    . ($puedeC ? '<button type="button" data-nuevo class="btn-mostaza">' . icono('plus', 'h-4 w-4') . 'Nuevo ' . e($mod['singular']) . '</button>' : '');
+    . ($puedeC ? '<button type="button" data-nuevo class="btn-mostaza">' . icono('plus', 'h-4 w-4') . (in_array($mod['singular'], ['cita', 'consulta', 'especialidad'], true) ? 'Nueva ' : 'Nuevo ') . e($mod['singular']) . '</button>' : '');
 echo Ui::cabecera($mod['titulo'], $mod['icono'], [[ucfirst($mod['grupo']), '/panel']], $acciones, $mod['desc'], $mod['grupo'] . ' · ' . $mod['singular']);
 echo Ui::cifras($cifras);
 
