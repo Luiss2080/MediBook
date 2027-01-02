@@ -16,6 +16,7 @@ final class Menu
         return [
             ['id' => 'especialidades', 'titulo' => 'Especialidades', 'icono' => 'stethoscope', 'items' => $esp],
             ['id' => 'reservar', 'titulo' => 'Reservar', 'icono' => 'calendar-plus', 'items' => [
+                ['t' => 'Arma tu chequeo', 'd' => 'Junta consultas y paga menos', 'i' => 'list-checks', 'u' => '/#chequeo'],
                 ['t' => 'Buscar horario libre', 'd' => 'Elige doctor y toma tu boleto', 'i' => 'search', 'u' => '/#buscar'],
                 ['t' => 'Crear cuenta de paciente', 'd' => 'Reserva y guarda tu historial', 'i' => 'user-round-plus', 'u' => '/registro'],
                 ['t' => 'Ingresar a mi panel', 'd' => 'Tus citas, pagos y recetas', 'i' => 'log-in', 'u' => '/ingresar'],
