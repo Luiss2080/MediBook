@@ -23,7 +23,7 @@ final class InicioController extends Base
         $citas = array_values(array_filter(Listado::consultar($mod, $u, $q)['filas'], fn ($c) => !in_array($c['estado'], ['cancelada', 'no_asistio'], true)));
         $proximo = null;
         if (!$citas && $u['rol'] !== 'paciente' && ($proximo = Tendencias::proximoDia($u))) {
-            $q = ['desde' => $proximo, 'hasta' => $proximo] + $q;
+            $q = ['desde' => $proximo, 'hasta' => date('Y-m-d', strtotime($proximo . ' +14 days'))] + $q;
             $citas = array_values(array_filter(Listado::consultar($mod, $u, $q)['filas'], fn ($c) => in_array($c['estado'], ['pendiente', 'confirmada'], true)));
         }
         $cifras = Resumen::cifras($u);
