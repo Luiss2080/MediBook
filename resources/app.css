@@ -38,6 +38,8 @@
   .cifra-esquina { position: absolute; right: -1.6rem; bottom: -1.6rem; height: 3.2rem; width: 3.2rem; border-radius: 999px; opacity: .22; transition: transform .35s ease; }
   .cifra:hover .cifra-esquina { transform: scale(1.7); }
   .trazo polyline { stroke-dasharray: 1; animation: trazar 1.4s ease-out both; }
+  .flotante-oculto { pointer-events: none; opacity: 0; transform: translateY(1rem); }
+  [data-flotante] { transition: opacity .25s, transform .25s; }
   .barra-sube { transform-origin: bottom; animation: crece .8s cubic-bezier(.2,.8,.3,1) both; }
   .crece-x { transform-origin: left; animation: crece-x .9s ease-out both; }
   .girar-entrada { animation: entrar-giro 1s cubic-bezier(.2,.8,.3,1) both; }
