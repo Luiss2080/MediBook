@@ -17,10 +17,13 @@
   }
 
   function tarjeta(d, alElegir) {
-    const c = mk('article', 'flex flex-col items-center gap-2 rounded-2xl border border-ciruela-100 bg-white p-5 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl');
-    c.append(mk('span', 'grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-ciruela-500 to-ciruela-800 font-display text-xl font-extrabold text-white ring-4 ring-mostaza-200', iniciales(d.nombre)));
-    c.append(mk('h3', 'font-display text-lg font-extrabold', d.nombre));
-    c.append(mk('p', 'chip bg-jade-100 text-jade-800', d.especialidad));
+    const c = mk('article', 'flex animate-subir flex-col items-center gap-2 overflow-hidden rounded-2xl border border-ciruela-100 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl');
+    const cab = mk('div', 'flex w-full items-center gap-3 border-b-2 border-dashed border-ciruela-100 pb-3 text-left');
+    cab.append(mk('span', 'grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ciruela-500 to-ciruela-800 font-display text-lg font-extrabold text-white ring-4 ring-mostaza-200', iniciales(d.nombre)));
+    const quien = mk('div', 'min-w-0');
+    quien.append(mk('h3', 'font-display text-base font-extrabold leading-tight', d.nombre), mk('p', 'chip mt-1 bg-jade-100 text-jade-800', d.especialidad));
+    cab.append(quien);
+    c.append(cab);
     c.append(mk('p', 'text-xs text-slate-600', `${d.consultorio} · ${d.sede} · ${d.anios} años de experiencia`));
     c.append(mk('p', 'text-sm font-bold text-ciruela-800', `${bs(d.precio)} · ${d.duracion} min`));
     const fila = mk('div', 'mt-1 flex flex-wrap justify-center gap-2');
