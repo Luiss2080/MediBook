@@ -121,10 +121,11 @@ final class Ui
 
     public static function confirmacion(): string
     {
-        return '<div id="confirmacion" data-ventana hidden class="fixed inset-0 z-[60] hidden items-center justify-center bg-ciruela-950/70 p-4 backdrop-blur-sm [&:not([hidden])]:flex" role="alertdialog" aria-modal="true" aria-labelledby="conf-titulo">'
-            . '<div class="w-full max-w-md overflow-hidden rounded-3xl bg-white text-center shadow-2xl"><div class="bg-gradient-to-br from-red-500 to-red-700 px-6 py-6 text-white"><span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white/20">' . icono('triangle-alert', 'h-7 w-7') . '</span>'
-            . '<h3 id="conf-titulo" data-conf-titulo class="mt-3 font-display text-xl font-extrabold">Confirma esta acción</h3></div>'
-            . '<div class="space-y-3 p-6"><p data-conf-texto class="text-sm text-slate-700"></p><dl data-conf-dato hidden class="space-y-1 rounded-xl bg-ciruela-50 p-3 text-left text-sm"><div data-conf-lista class="space-y-1"></div></dl>'
+        return '<div id="confirmacion" data-ventana hidden class="fixed inset-0 z-[60] hidden items-center justify-center overflow-y-auto bg-ciruela-950/70 p-4 backdrop-blur-sm [&:not([hidden])]:flex" role="alertdialog" aria-modal="true" aria-labelledby="conf-titulo">'
+            . '<div class="grid max-h-full w-full max-w-2xl overflow-y-auto rounded-3xl bg-white text-center shadow-2xl sm:grid-cols-[2fr_3fr]"><div class="flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-red-500 to-red-800 px-6 py-7 text-white">'
+            . '<span class="grid h-20 w-20 place-items-center rounded-3xl bg-white/15 ring-4 ring-white/20">' . icono('triangle-alert', 'h-10 w-10') . '</span>'
+            . '<h3 id="conf-titulo" data-conf-titulo class="font-display text-2xl font-extrabold">Confirma esta acción</h3><p class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">Revisa antes de confirmar</p></div>'
+            . '<div class="flex flex-col justify-center gap-3 p-6"><p data-conf-texto class="text-sm text-slate-700"></p><dl data-conf-dato hidden class="rounded-xl bg-ciruela-50 p-3 text-left text-sm"><div data-conf-lista class="space-y-1"></div></dl>'
             . '<div class="flex justify-center gap-2 pt-2"><button type="button" data-cerrar class="btn-borde">Volver</button><button type="button" data-conf-ok class="btn-peligro"><span data-conf-ok-t>Confirmar</span></button></div></div></div></div>';
     }
 }
