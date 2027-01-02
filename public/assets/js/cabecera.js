@@ -9,7 +9,11 @@
     e.stopPropagation();
     const abrir = b.getAttribute('aria-expanded') !== 'true';
     cerrar();
-    if (abrir) { b.setAttribute('aria-expanded', 'true'); panel(b).hidden = false; }
+    if (abrir) {
+      b.setAttribute('aria-expanded', 'true'); panel(b).hidden = false;
+      const r = b.getBoundingClientRect();
+      panel(b).querySelector('[data-flecha]').style.left = `${r.left + r.width / 2 - panel(b).getBoundingClientRect().left}px`;
+    }
   }));
   document.addEventListener('click', (e) => { if (!e.target.closest('#cabecera')) cerrar(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cerrar(); cajon(false); } });
