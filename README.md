@@ -13,6 +13,15 @@ Metáfora propia: el **cuaderno de turnos**: renglones, espiral y boletos perfor
 - **Privacidad por rol en el servidor**: el paciente solo ve lo suyo; el doctor, sus citas, pacientes e historial; recepción no ve historiales clínicos; administración ve todo. Hay pruebas para cada caso.
 - **Idea propia**: turno numerado con **espera estimada** (según la duración de cada consulta y la cola de cada doctor), visible en la sala y en el seguimiento público.
 - Un hueco único en la base de datos impide dos citas activas con el mismo doctor a la misma hora, aunque fallen las reglas de la aplicación.
+- **Arma tu chequeo**: el visitante junta consultas (o elige un plan), ve el total con los precios vigentes y un descuento referencial (5% con dos, 10% con tres o más) y lo pide por WhatsApp.
+- **Aviso de horario liberado**: el paciente toca «Avísame si se libera antes» y recibe un aviso interno cuando su doctor libera un horario anterior (cancelación o reprogramación).
+
+## Capturas
+![Portada](docs/screenshots/portada.png)
+![Arma tu chequeo](docs/screenshots/chequeo.png)
+![Ingreso](docs/screenshots/login.png)
+![Registro](docs/screenshots/registro.png)
+![Panel de administración](docs/screenshots/panel.png)
 
 ## Puesta en marcha
 ```bash
