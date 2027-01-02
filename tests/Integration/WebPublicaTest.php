@@ -40,7 +40,7 @@ final class WebPublicaTest extends TestCase
     {
         $_SESSION = [];
         $inicio = Sesion::pedir('GET', '/')->cuerpo;
-        foreach (['id="buscador"', 'data-chat-pedido', 'data-previa', 'id="cookies"', 'google.com/maps', "Bs\u{00A0}250,00 · 40 min"] as $t) {
+        foreach (['id="paleta-web"', 'data-chat-pedido', 'data-previa', 'id="cookies"', 'google.com/maps', "Bs\u{00A0}250,00 · 40 min"] as $t) {
             $this->assertStringContainsString($t, $inicio);
         }
         $this->assertStringNotContainsString('Migas de pan', $inicio);
