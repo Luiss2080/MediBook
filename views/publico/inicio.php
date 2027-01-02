@@ -24,12 +24,13 @@ $faq = [
       <div class="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start"><a href="#buscar" class="btn-mostaza !px-6 !py-3.5 text-base"><?= icono('search', 'h-5 w-5') ?>Buscar horario libre</a><a href="/ingresar" class="btn-borde !border-white/40 !bg-white/10 !px-6 !py-3.5 text-base !text-white hover:!bg-white/20"><?= icono('log-in', 'h-5 w-5') ?>Ingresar</a></div>
       <dl class="mt-10 grid grid-cols-3 gap-3 text-center">
         <?php foreach ([[$cifras['doctores'], 'doctores', 'stethoscope'], [$cifras['especialidades'], 'especialidades', 'layers'], [number_format($cifras['atendidas'], 0, ',', '.'), 'consultas atendidas', 'circle-check']] as [$n, $t, $ic]): ?>
-          <div class="rounded-2xl bg-white/10 p-3 backdrop-blur"><?= icono($ic, 'mx-auto h-5 w-5 text-mostaza-300') ?><dd class="mt-1 font-display text-2xl font-extrabold"><?= e($n) ?></dd><dt class="text-xs text-ciruela-100"><?= e($t) ?></dt></div>
+          <div class="rounded-2xl bg-white/10 p-3 backdrop-blur"><?= icono($ic, 'mx-auto h-5 w-5 text-mostaza-300') ?><dd class="mt-1 font-display text-2xl font-extrabold" data-conteo><?= e($n) ?></dd><dt class="text-xs text-ciruela-100"><?= e($t) ?></dt></div>
         <?php endforeach; ?>
       </dl>
     </div>
     <div class="flex w-full justify-center"><div class="flex w-full justify-center animate-flota"><?= Vista::parcial('partials/ilustracion_hero') ?></div></div>
   </div>
+  <svg class="relative -mb-px block h-12 w-full" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24c240 30 480 30 720 6s480-30 720 0v18H0Z" fill="#1faa81"/><path d="M0 36c240-20 480-6 720 4s480-6 720-18v26H0Z" fill="#ffe18a"/></svg>
 </section>
 
 <div class="overflow-hidden border-y-4 border-mostaza-400 bg-mostaza-300 py-3 text-ciruela-950" aria-label="Especialidades disponibles">
@@ -45,7 +46,7 @@ $faq = [
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach ($esp as $i => $e): ?>
         <article data-rev style="transition-delay:<?= ($i % 4) * 80 ?>ms" class="tarjeta tarjeta-centro group gap-2">
-          <span class="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-ciruela-500 to-ciruela-800 text-white shadow-lg transition group-hover:rotate-6 group-hover:from-mostaza-400 group-hover:to-mostaza-500 group-hover:text-ciruela-950"><?= icono($e['icono'], 'h-8 w-8') ?></span>
+          <span class="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-ciruela-500 to-ciruela-800 icono-vivo text-white shadow-lg transition group-hover:rotate-6 group-hover:from-mostaza-400 group-hover:to-mostaza-500 group-hover:text-ciruela-950"><?= icono($e['icono'], 'h-8 w-8') ?></span>
           <h3 class="font-display text-xl font-extrabold"><?= e($e['nombre']) ?></h3><p class="text-sm text-slate-700"><?= e($e['descripcion']) ?></p>
           <p class="mt-auto flex flex-wrap justify-center gap-2 pt-2"><span class="chip bg-jade-100 text-jade-800"><?= bs($e['precio']) ?></span><span class="chip bg-ciruela-100 text-ciruela-800"><?= icono('timer', 'h-3.5 w-3.5') ?><?= (int) $e['duracion_min'] ?> min</span></p>
           <a href="#buscar" data-esp="<?= (int) $e['id'] ?>" class="mt-1 inline-flex items-center gap-1 text-sm font-bold text-ciruela-700 underline"><?= icono('calendar-plus', 'h-4 w-4') ?>Ver horarios</a>
@@ -64,7 +65,8 @@ $faq = [
       <label class="block text-left"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-mostaza-300">Desde el día</span><input id="b-fecha" type="date" class="campo" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d') ?>"></label>
       <button id="b-ir" class="btn-mostaza self-end !py-3"><?= icono('search', 'h-4 w-4') ?>Buscar</button>
     </form>
-    <div id="resultados" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 [&_article]:text-tinta" aria-live="polite"><p class="col-span-full py-8 text-center text-ciruela-100">Buscando horarios libres…</p></div>
+    <div id="resultados-caja"><div id="resultados" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 [&_article]:text-tinta" aria-live="polite"><p class="col-span-full py-8 text-center text-ciruela-100">Buscando horarios libres…</p></div>
+    <p class="mt-8 text-center"><button type="button" id="ver-mas" hidden class="btn-mostaza !px-6 !py-3"></button></p></div>
   </div>
 </section>
 
