@@ -103,6 +103,7 @@ $sinLeer = \MediBook\Services\Notificaciones::sinLeer((int) $usuario['id']);
 </div>
 <?= Ui::confirmacion() ?>
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/movimiento.js" defer></script>
 <?php foreach ($scripts ?? [] as $s): ?><script src="<?= e($s) ?>" defer></script><?php endforeach; ?>
 </body>
 </html>
