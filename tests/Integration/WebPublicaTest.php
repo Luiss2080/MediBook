@@ -36,6 +36,16 @@ final class WebPublicaTest extends TestCase
         }
     }
 
+    public function testLaWebTraeBuscadorPedidoGuiadoMigasYMapa(): void
+    {
+        $_SESSION = [];
+        $inicio = Sesion::pedir('GET', '/')->cuerpo;
+        foreach (['id="buscador"', 'data-chat-pedido', 'data-previa', 'id="cookies"', 'google.com/maps', "Bs\u{00A0}250,00 · 40 min"] as $t) {
+            $this->assertStringContainsString($t, $inicio);
+        }
+        $this->assertStringNotContainsString('Migas de pan', $inicio);
+    }
+
     public function testElChatTraeLaListaDePreguntasYPreciosReales(): void
     {
         $ids = array_column(Faq::lista(), 'id');
