@@ -15,6 +15,17 @@
       panel(b).querySelector('[data-flecha]').style.left = `${r.left + r.width / 2 - panel(b).getBoundingClientRect().left}px`;
     }
   }));
+  /* Vista previa: sigue al ítem señalado con el ratón o con el teclado. */
+  $$('[data-prev-t]').forEach((a) => {
+    const ver = () => {
+      const p = a.closest('[role=region]').querySelector('[data-previa]');
+      p.querySelector('[data-previa-t]').textContent = a.dataset.prevT;
+      p.querySelector('[data-previa-d]').textContent = a.dataset.prevD;
+      p.querySelector('[data-previa-x]').textContent = a.dataset.prevX;
+      p.querySelector('[data-previa-a]').href = a.href;
+    };
+    a.addEventListener('mouseenter', ver); a.addEventListener('focus', ver);
+  });
   document.addEventListener('click', (e) => { if (!e.target.closest('#cabecera')) cerrar(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cerrar(); cajon(false); } });
   $$('#cabecera a').forEach((a) => a.addEventListener('click', cerrar));
