@@ -8,6 +8,7 @@ use MediBook\Core\Respuesta;
 use MediBook\Panel\Listado;
 use MediBook\Panel\Registro;
 use MediBook\Services\Resumen;
+use MediBook\Services\Tendencias;
 
 /** Pantalla de inicio del panel, distinta para cada rol. */
 final class InicioController extends Base
@@ -20,8 +21,19 @@ final class InicioController extends Base
             ? ['desde' => date('Y-m-d'), 'orden' => 'inicio', 'dir' => 'asc', 'por' => 20]
             : ['desde' => date('Y-m-d'), 'hasta' => date('Y-m-d'), 'orden' => 'inicio', 'dir' => 'asc', 'por' => 50];
         $citas = array_values(array_filter(Listado::consultar($mod, $u, $q)['filas'], fn ($c) => !in_array($c['estado'], ['cancelada', 'no_asistio'], true)));
+        $proximo = null;
+        if (!$citas && $u['rol'] !== 'paciente' && ($proximo = Tendencias::proximoDia($u))) {
+            $q = ['desde' => $proximo, 'hasta' => $proximo] + $q;
+            $citas = array_values(array_filter(Listado::consultar($mod, $u, $q)['filas'], fn ($c) => in_array($c['estado'], ['pendiente', 'confirmada'], true)));
+        }
+        $cifras = Resumen::cifras($u);
+        if ($u['rol'] !== 'paciente') {
+            $cifras[0]['serie'] = Tendencias::ultimos($u);
+            unset($cifras[0]['pct']);
+        }
         return self::panel('panel/resumen', 'Inicio', '/panel', [
-            'cifras' => Resumen::cifras($u), 'semana' => Resumen::semana($u), 'citas' => array_slice($citas, 0, 8),
+            'cifras' => $cifras, 'semana' => Resumen::semana($u), 'citas' => array_slice($citas, 0, 8),
+            'reparto' => Tendencias::porEspecialidad($u), 'proximo' => $proximo,
         ]);
     }
 }
