@@ -57,10 +57,10 @@
   };
   const flujo = window.MBFlujo({ msgs, burbuja, especialidades: JSON.parse(raiz.dataset.esp), numero: raiz.dataset.numero });
   const reiniciar = () => {
-    clearTimeout(escribiendo); sessionStorage.removeItem('mb-chat'); flujo.espera = null;
+    clearTimeout(escribiendo); sessionStorage.removeItem('mb-chat'); sessionStorage.removeItem('mb-pedido'); flujo.espera = null;
     msgs.textContent = ''; acciones.hidden = true; marcar(''); actual = -1; saludar();
   };
-  const restaurar = () => { const h = leer(); if (h.length) h.forEach(([q, t]) => burbuja(q, t, false)); else saludar(); };
+  const restaurar = () => { const h = leer(); if (!h.length) return saludar(); h.forEach(([q, t]) => burbuja(q, t, false)); flujo.restaurar(); };
   const alternar = (abrir) => {
     ventana.hidden = !abrir; boton.setAttribute('aria-expanded', String(abrir)); saludo.hidden = true; sessionStorage.setItem('mb-saludo', '1');
     document.body.classList.toggle('overflow-hidden', abrir && innerWidth < 640);
