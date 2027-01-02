@@ -12,6 +12,9 @@ $acciones = '<a href="/panel/reservar" class="btn-mostaza">' . icono('calendar-p
     . ($rol !== 'paciente' ? '<a href="/panel/sala" class="btn-borde">' . icono('armchair', 'h-4 w-4') . 'Sala de turnos</a>' : '');
 echo Ui::cabecera($titulos[$rol], 'notebook-tabs', [], $acciones, 'Hola, ' . $primero . '. ' . $subs[$rol], 'Hoy · ' . fecha(date('Y-m-d')));
 echo Ui::cifras($cifras);
+if (in_array($rol, ['admin', 'recepcion'], true) && ($n = \MediBook\Services\ListaEspera::esperando())) {
+    echo '<p class="mb-5 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-jade-300 bg-jade-50 px-4 py-3 text-center text-sm font-bold text-jade-800">' . icono('bell-ring', 'h-5 w-5') . $n . ($n === 1 ? ' paciente espera' : ' pacientes esperan') . ' un horario antes: al cancelar una cita se les avisa solo.</p>';
+}
 $max = max(1, ...array_column($semana, 'n'));
 $tarjeta = 'rounded-3xl border border-ciruela-100 bg-white p-5 shadow-sm';
 $titulo = fn (string $ante, string $t, string $ic) => '<div class="flex items-center justify-between gap-3 border-b-2 border-dashed border-ciruela-100 pb-3"><div><p class="text-xs font-extrabold uppercase tracking-widest text-jade-700">' . e($ante) . '</p><h2 class="font-display text-xl font-extrabold text-ciruela-900">' . e($t) . '</h2></div><span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ciruela-500 to-ciruela-800 text-mostaza-300 shadow">' . icono($ic, 'h-5 w-5') . '</span></div>';
@@ -30,6 +33,7 @@ $agendaTitulo = $rol === 'paciente' ? 'Tus próximas citas' : ($proximo ? 'Lo qu
             <div class="perforado flex min-w-0 flex-1 flex-col items-start gap-1 px-4 py-3">
               <p class="w-full truncate font-bold"><?= e($rol === 'paciente' ? $c['doctor'] : $c['paciente']) ?></p><p class="w-full truncate text-xs text-slate-600"><?= e(substr($c['inicio'], 11, 5)) ?> · <?= e($c['especialidad']) ?> · <?= e($c['consultorio']) ?></p>
               <?= Ui::estado($c['estado']) ?>
+              <?= $rol === 'paciente' ? Vista::parcial('partials/aviso_hueco', ['c' => $c]) : '' ?>
             </div>
           </li>
         <?php endforeach; ?>
