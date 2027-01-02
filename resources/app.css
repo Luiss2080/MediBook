@@ -57,6 +57,7 @@
 @keyframes trazar { from { stroke-dashoffset: 1; } }
 @keyframes crece-x { from { transform: scaleX(0); } }
 @keyframes entrar-giro { from { transform: rotate(-120deg) scale(.7); opacity: 0; } }
+.icono-vivo:hover > svg { animation-duration: .9s; }
 @keyframes marcar { to { background-size: 100% 100%; } }
 @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12) rotate(-4deg); } }
 @keyframes late { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
