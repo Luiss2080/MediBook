@@ -1,7 +1,7 @@
 /* Buscador de la web pública (Ctrl K): filtra secciones y preguntas, se recorre con flechas y Escape lo cierra. */
 (() => {
   'use strict';
-  const caja = document.getElementById('buscador');
+  const caja = document.getElementById('paleta-web');
   if (!caja) return;
   const entrada = caja.querySelector('input'), filas = [...caja.querySelectorAll('[data-buscar]')], vacio = caja.querySelector('[data-buscador-vacio]');
   const plano = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');

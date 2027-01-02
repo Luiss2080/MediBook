@@ -12,7 +12,7 @@ foreach (Faq::lista() as $q) {
     $entradas[] = ['Preguntas', $q['q'], $q['r'], $q['i'], $q['u'] && $q['u'] !== 'wa' ? $q['u'] : '/#preguntas'];
 }
 ?>
-<div id="buscador" hidden class="fixed inset-0 z-[90] items-start justify-center bg-ciruela-950/70 p-3 pt-[10vh] backdrop-blur-sm [&:not([hidden])]:flex" role="dialog" aria-modal="true" aria-label="Buscar en MediBook">
+<div id="paleta-web" hidden class="fixed inset-0 z-[90] items-start justify-center bg-ciruela-950/70 p-3 pt-[10vh] backdrop-blur-sm [&:not([hidden])]:flex" role="dialog" aria-modal="true" aria-label="Buscar en MediBook">
   <div class="flex max-h-[75vh] w-full max-w-xl animate-subir flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
     <div class="flex items-center gap-3 border-b-4 border-mostaza-400 px-4 py-3"><?= icono('search', 'h-5 w-5 text-ciruela-700') ?><input type="search" autocomplete="off" placeholder="Especialidad, turno, precios…" aria-label="Escribe para buscar" class="min-w-0 flex-1 bg-transparent py-1 focus:outline-none"><button type="button" data-buscador-cerrar class="rounded-lg bg-ciruela-100 px-2 py-1 text-xs font-bold text-ciruela-800">Esc</button></div>
     <ul class="overflow-y-auto p-2">
