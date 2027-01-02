@@ -1,12 +1,15 @@
 <?php
 use MediBook\Core\Vista;
 use MediBook\Http\Faq;
+use MediBook\Http\Menu;
 
 /** @var string $wa */
 $faq = Faq::lista();
+$esp = array_map(fn ($e) => ['n' => $e['t'], 'x' => $e['x']], Menu::grupos()[0]['items']);
+$temas = ['Todo' => '', 'Citas' => 'reservar turno cancelar llevar historial', 'Pagos' => 'precios pagos', 'Clínica' => 'especialidades horarios urgencia humano'];
 $wapp = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero reservar una cita en MediBook.');
 ?>
-<div id="chat" data-faq="<?= e(json_encode($faq, JSON_UNESCAPED_UNICODE)) ?>" data-wa="<?= e($wapp) ?>">
+<div id="chat" data-faq="<?= e(json_encode($faq, JSON_UNESCAPED_UNICODE)) ?>" data-wa="<?= e($wapp) ?>" data-numero="<?= e($wa) ?>" data-esp="<?= e(json_encode($esp, JSON_UNESCAPED_UNICODE)) ?>">
   <section id="chat-ventana" hidden role="dialog" aria-modal="false" aria-label="Chat con Turnito, el asistente de MediBook" class="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-papel shadow-2xl ring-1 ring-ciruela-200 sm:inset-auto sm:bottom-24 sm:left-4 sm:h-[min(38rem,calc(100vh-7rem))] sm:w-[min(54rem,calc(100vw-2rem))] sm:rounded-3xl">
     <header class="relative flex items-center gap-3 bg-gradient-to-r from-ciruela-800 to-ciruela-600 px-4 py-3 text-white">
       <span class="relative grid h-11 w-11 place-items-center rounded-full bg-mostaza-400"><?= Vista::parcial('partials/turnito', ['clase' => 'h-8 w-8']) ?><span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-jade-400 ring-2 ring-ciruela-700"></span></span>
@@ -16,8 +19,10 @@ $wapp = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero reservar 
     </header>
     <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
       <aside class="shrink-0 border-b border-ciruela-100 bg-white lg:w-[18.5rem] lg:border-b-0 lg:border-r" aria-label="Preguntas frecuentes">
+        <div class="px-2 pt-2"><button type="button" data-chat-pedido class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-mostaza-300 to-mostaza-400 px-3 py-2.5 text-sm font-extrabold text-ciruela-950 shadow hover:brightness-105"><?= icono('clipboard-list', 'h-4 w-4') ?>Armar mi pedido de cita</button>
+          <div class="mt-2 flex justify-center gap-1" role="group" aria-label="Temas"><?php foreach ($temas as $t => $ids): ?><button type="button" data-tema="<?= e($ids) ?>" aria-pressed="<?= $ids === '' ? 'true' : 'false' ?>" class="rounded-full border border-ciruela-200 px-2.5 py-1 text-xs font-bold text-ciruela-800 aria-pressed:border-ciruela-700 aria-pressed:bg-ciruela-700 aria-pressed:text-white"><?= e($t) ?></button><?php endforeach; ?></div></div>
         <p class="hidden px-4 pb-1 pt-3 text-[11px] font-extrabold uppercase tracking-wide text-ciruela-600 lg:block">Preguntas frecuentes</p>
-        <ul id="chat-faq" class="flex gap-2 overflow-x-auto p-2 [scrollbar-width:none] lg:[scrollbar-width:thin] lg:max-h-full lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pb-3">
+        <ul id="chat-faq" class="flex gap-2 overflow-x-auto p-2 [scrollbar-width:none] lg:[scrollbar-width:thin] lg:max-h-[calc(100%-7.5rem)] lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pb-3">
           <?php foreach ($faq as $f): ?><li class="shrink-0"><button type="button" data-faq-id="<?= e($f['id']) ?>" class="group flex w-full items-center gap-2.5 rounded-2xl border border-ciruela-100 bg-papel px-2.5 py-2 text-left text-sm font-bold text-ciruela-900 transition hover:border-mostaza-400 hover:bg-mostaza-50 aria-current:border-ciruela-600 aria-current:bg-ciruela-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mostaza-500"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-ciruela-100 text-ciruela-700 group-hover:bg-ciruela-700 group-hover:text-mostaza-300"><?= icono($f['i'], 'h-4 w-4') ?></span><span class="whitespace-nowrap lg:whitespace-normal lg:flex-1"><?= e($f['q']) ?></span><?= icono('chevron-right', 'hidden h-4 w-4 text-ciruela-400 lg:block') ?></button></li><?php endforeach; ?>
         </ul>
       </aside>
@@ -36,7 +41,7 @@ $wapp = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero reservar 
       </div>
     </div>
   </section>
-  <div class="fixed bottom-4 left-4 z-[65] flex items-end gap-2">
+  <div data-flotante class="fixed bottom-4 left-4 z-[65] flex items-end gap-2">
     <button type="button" id="chat-boton" aria-expanded="false" aria-controls="chat-ventana" aria-label="Abrir el chat con Turnito" class="group relative grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-mostaza-300 to-mostaza-500 shadow-xl ring-4 ring-white transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ciruela-700 sm:h-[68px] sm:w-[68px]">
       <span class="absolute inset-0 animate-ping rounded-full bg-mostaza-400/50 motion-reduce:hidden"></span>
       <?= Vista::parcial('partials/turnito', ['clase' => 'relative h-10 w-10 animate-flota sm:h-11 sm:w-11']) ?>
