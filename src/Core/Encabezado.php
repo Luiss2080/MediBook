@@ -19,18 +19,18 @@ final class Encabezado
             . '<span class="espiral pointer-events-none absolute inset-y-0 left-0 w-6 bg-ciruela-700" aria-hidden="true"></span>'
             . '<span class="pointer-events-none absolute inset-0 renglones opacity-50" aria-hidden="true"></span>'
             . self::ola()
-            . '<div class="relative py-5">'
+            . '<div class="relative py-4">'
             . '<nav aria-label="Miga de pan" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">' . icono('house', 'h-3.5 w-3.5 text-mostaza-600') . $m . '<span class="font-extrabold text-tinta">' . e($titulo) . '</span></nav>'
-            . '<div class="mt-4 flex flex-col items-center gap-4 xl:flex-row">'
+            . '<div class="mt-3 flex flex-col items-center gap-4 md:flex-row">'
             . '<div class="flex min-w-0 flex-1 flex-col items-center gap-3 text-center sm:flex-row sm:text-left">'
             . '<span class="icono-vivo grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-ciruela-500 to-ciruela-800 text-mostaza-300 shadow-lg ring-4 ring-mostaza-200">' . icono($icono, 'h-8 w-8') . '</span>'
             . '<div class="min-w-0">'
             . ($ante ? '<p class="text-xs font-extrabold uppercase tracking-widest text-jade-700">' . e($ante) . '</p>' : '')
             . '<h1 class="font-display text-3xl font-extrabold leading-tight text-ciruela-900 sm:text-4xl">' . e(implode(' ', $partes)) . ' <span class="marcador">' . e($ultimo) . '</span></h1>'
             . ($sub ? '<p class="mt-1 max-w-xl text-sm text-slate-700">' . e($sub) . '</p>' : '')
+            . ($acciones ? '<div class="no-print mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">' . $acciones . '</div>' : '')
             . '</div></div>'
-            . '<div class="hidden md:block">' . Ilustracion::de($icono) . '</div></div>'
-            . ($acciones ? '<div class="no-print mt-4 flex flex-wrap items-center justify-center gap-2 border-t-2 border-dashed border-ciruela-100 pt-4 sm:justify-end">' . $acciones . '</div>' : '')
+            . '<div class="hidden pr-2 md:block">' . Ilustracion::de($icono) . '</div></div>'
             . '</div></header>';
     }
 
