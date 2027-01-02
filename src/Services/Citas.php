@@ -85,6 +85,7 @@ final class Citas
             Db::ejecutar("UPDATE citas SET inicio = ?, fin = ?, estado = 'pendiente' WHERE id = ?", [$nuevoInicio, $fin, $id]);
             Auditoria::registrar('reprogramar', 'cita', (string) $id, 'De ' . Util::fecha($c['inicio'], true) . ' a ' . Util::fecha($nuevoInicio, true), $actorId);
             self::avisarCambio($c, 'Cita reprogramada', Util::fecha($nuevoInicio, true));
+            ListaEspera::huecoLibre((int) $c['doctor_id'], $c['inicio']);
         });
     }
 
@@ -100,6 +101,7 @@ final class Citas
             Db::ejecutar("UPDATE cobros SET estado = 'anulado' WHERE cita_id = ? AND estado = 'pendiente'", [$id]);
             Auditoria::registrar('cancelar', 'cita', (string) $id, 'Cita del ' . Util::fecha($c['inicio'], true), $actorId);
             self::avisarCambio($c, 'Cita cancelada', Util::fecha($c['inicio'], true));
+            ListaEspera::huecoLibre((int) $c['doctor_id'], $c['inicio']);
         });
     }
 
