@@ -41,26 +41,7 @@ final class Ui
     /** @param list<array{string,string}> $miga pares [texto, url] */
     public static function cabecera(string $titulo, string $icono, array $miga = [], string $acciones = '', string $sub = '', string $ante = ''): string
     {
-        $m = '';
-        foreach ($miga as [$t, $u]) {
-            $m .= '<a href="' . e($u) . '" class="hover:text-mostaza-300">' . e($t) . '</a>' . icono('chevron-right', 'h-3 w-3 opacity-60');
-        }
-        $partes = explode(' ', $titulo);
-        $ultimo = array_pop($partes);
-        $t1 = e(implode(' ', $partes));
-        $h = e($ultimo);
-        return '<header class="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-ciruela-800 via-ciruela-700 to-ciruela-900 px-5 pb-8 pt-5 text-white shadow-xl">'
-            . '<div class="pointer-events-none absolute inset-0 fondo-puntos-claro opacity-60"></div>'
-            . '<div class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-mostaza-400/20 blur-2xl"></div>'
-            . '<div class="relative mx-auto flex min-h-[130px] max-w-6xl flex-col gap-4 sm:min-h-[150px]">'
-            . '<nav aria-label="Miga de pan" class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ciruela-100">' . icono('house', 'h-3.5 w-3.5') . $m . '<span class="text-white">' . e($titulo) . '</span></nav>'
-            . '<div class="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">'
-            . '<div class="flex flex-1 flex-col items-center gap-1 text-center lg:pl-24">'
-            . '<span class="grid h-14 w-14 place-items-center rounded-2xl bg-mostaza-400 text-ciruela-950 shadow-lg ring-4 ring-white/10 animate-pulso">' . icono($icono, 'h-7 w-7') . '</span>'
-            . ($ante ? '<p class="mt-1 text-xs font-bold uppercase tracking-widest text-mostaza-300">' . e($ante) . '</p>' : '')
-            . '<h1 class="font-display text-3xl font-extrabold leading-tight sm:text-4xl">' . $t1 . ' <span class="text-mostaza-300">' . $h . '</span></h1>'
-            . ($sub ? '<p class="max-w-xl text-sm text-ciruela-100">' . e($sub) . '</p>' : '')
-            . '</div><div class="flex flex-wrap items-center justify-center gap-2 no-print">' . $acciones . '</div></div></div></header>';
+        return Encabezado::render($titulo, $icono, $miga, $acciones, $sub, $ante);
     }
 
     /** @param list<array{etq:string,valor:string,icono:string,tono:string,pill:string,txt:string,pct?:int}> $items */
