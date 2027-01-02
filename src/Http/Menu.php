@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace MediBook\Http;
 
 use MediBook\Core\Db;
+use MediBook\Core\Dinero;
 
 /** Datos de navegación de la web pública: los usan la cabecera, el cajón móvil y el pie. */
 final class Menu
@@ -11,8 +12,8 @@ final class Menu
     /** @return list<array{id:string,titulo:string,icono:string,items:list<array{t:string,d:string,i:string,u:string}>}> */
     public static function grupos(): array
     {
-        $esp = array_map(fn ($e) => ['t' => $e['nombre'], 'd' => $e['descripcion'] !== '' ? $e['descripcion'] : 'Consulta con especialista', 'i' => $e['icono'], 'u' => '/?esp=' . $e['id'] . '#buscar'],
-            Db::filas('SELECT id, nombre, descripcion, icono FROM especialidades WHERE activa = 1 ORDER BY nombre'));
+        $esp = array_map(fn ($e) => ['t' => $e['nombre'], 'd' => $e['descripcion'] !== '' ? $e['descripcion'] : 'Consulta con especialista', 'i' => $e['icono'], 'u' => '/?esp=' . $e['id'] . '#buscar', 'x' => Dinero::fmt((float) $e['precio']) . ' · ' . (int) $e['duracion_min'] . ' min'],
+            Db::filas('SELECT id, nombre, descripcion, icono, precio, duracion_min FROM especialidades WHERE activa = 1 ORDER BY nombre'));
         return [
             ['id' => 'especialidades', 'titulo' => 'Especialidades', 'icono' => 'stethoscope', 'items' => $esp],
             ['id' => 'reservar', 'titulo' => 'Reservar', 'icono' => 'calendar-plus', 'items' => [
