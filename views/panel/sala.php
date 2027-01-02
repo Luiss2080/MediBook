@@ -15,7 +15,7 @@ $sig = ['pendiente' => ['confirmada', 'Confirmar', 'calendar-check'], 'confirmad
     <section class="rounded-2xl border border-ciruela-100 bg-white p-4 shadow-sm">
       <div class="mb-3 flex flex-col items-center gap-1 text-center"><span class="grid h-11 w-11 place-items-center rounded-xl <?= Ui::TONOS[$tono] ?>"><?= icono($ic, 'h-6 w-6') ?></span>
         <h2 class="font-display text-lg font-extrabold"><?= e($t) ?> <span class="ml-1 rounded-full bg-ciruela-100 px-2 text-sm text-ciruela-800"><?= count($col[$k]) ?></span></h2><p class="text-xs text-slate-600"><?= e($sub) ?></p></div>
-      <?php if (!$col[$k]): ?><p class="rounded-xl border-2 border-dashed border-ciruela-100 px-3 py-8 text-center text-sm text-slate-600">Nadie por aquí en este momento.</p><?php endif; ?>
+      <?php if (!$col[$k]): ?><div class="flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-ciruela-100 px-3 py-5 text-center text-sm text-slate-600"><?= \MediBook\Core\Ilustracion::de(['llegar' => 'calendar-days', 'sala' => 'armchair', 'hecho' => 'clipboard-list'][$k]) ?><p>Nadie por aquí en este momento.</p></div><?php endif; ?>
       <ul class="space-y-3">
         <?php foreach ($col[$k] as $c): ?>
           <li class="boleto flex items-stretch overflow-hidden bg-papel shadow-sm">
