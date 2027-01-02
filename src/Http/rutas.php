@@ -4,6 +4,7 @@ declare(strict_types=1);
 use MediBook\Http\AjustesController;
 use MediBook\Http\ApiController;
 use MediBook\Http\AuthController;
+use MediBook\Http\EsperaController;
 use MediBook\Http\InicioController;
 use MediBook\Http\PanelController;
 use MediBook\Http\LegalController;
@@ -21,6 +22,7 @@ foreach (['privacidad', 'terminos', 'cookies'] as $legal) {
 }
 $router->get('/api/horarios', [ApiController::class, 'horarios']);
 $router->get('/api/buscar', [ApiController::class, 'buscar']);
+$router->get('/api/chequeo', [ApiController::class, 'chequeo']);
 
 // Acceso
 $router->get('/ingresar', [AuthController::class, 'formIngreso']);
@@ -46,5 +48,6 @@ $router->get('/panel/{modulo}', [PanelController::class, 'lista'], $todos);
 $router->get('/panel/{modulo}/exportar', [PanelController::class, 'exportar'], $todos);
 $router->post('/panel/{modulo}/guardar', [PanelController::class, 'guardar'], $todos);
 $router->post('/panel/citas/{id}/estado', [PanelController::class, 'estado'], $todos);
+$router->post('/panel/citas/{id}/espera', [EsperaController::class, 'alternar'], ['paciente']);
 $router->post('/panel/cobros/{id}/pagar', [PanelController::class, 'pagar'], $todos);
 $router->post('/panel/{modulo}/{id}/borrar', [PanelController::class, 'borrar'], $todos);
