@@ -45,6 +45,19 @@ final class ModulosTest extends TestCase
         }
     }
 
+    public function testLosBotonesQueConfirmanEnvianSuFormulario(): void
+    {
+        $u = Sesion::como('admin');
+        $mod = Registro::obtener('usuarios');
+        $html = Tabla::render($mod, Listado::consultar($mod, $u, []), $u, '/panel/usuarios');
+        preg_match_all('#<form[^>]+data-confirmar.*?<button ([^>]*)>#s', $html, $m);
+        $this->assertNotEmpty($m[1]);
+        foreach ($m[1] as $attrs) {
+            $this->assertSame(1, substr_count($attrs, 'type='), $attrs);
+            $this->assertStringContainsString('type="submit"', $attrs);
+        }
+    }
+
     public function testElOrdenEsRealSobreToda_laLista(): void
     {
         $u = Sesion::como('admin');
