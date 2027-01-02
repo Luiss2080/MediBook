@@ -53,10 +53,11 @@ final class Ui
             $anillo = isset($c['pct'])
                 ? '<span class="relative grid h-14 w-14 shrink-0 place-items-center rounded-full" style="background:conic-gradient(' . self::ANILLO[$tono] . ' ' . (int) $c['pct'] . '%, #eadff3 0)"><span class="grid h-10 w-10 place-items-center rounded-full bg-white text-[11px] font-extrabold text-ciruela-800">' . (int) $c['pct'] . '%</span></span>'
                 : '';
-            $h .= '<article data-rev style="transition-delay:' . ($i * 70) . 'ms" class="relative overflow-hidden rounded-2xl rounded-tr-[2.5rem] border border-ciruela-100 border-b-4 ' . self::BORDES[$tono] . ' bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">'
+            $linea = isset($c['serie']) ? Graficos::tendencia($c['serie'], self::ANILLO[$tono]) : '';
+            $h .= '<article data-rev style="transition-delay:' . ($i * 70) . 'ms" class="cifra relative overflow-hidden rounded-2xl rounded-tr-[2.5rem] border border-ciruela-100 border-b-4 ' . self::BORDES[$tono] . ' bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">'
                 . '<div class="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wide text-ciruela-700"><span class="grid h-7 w-7 place-items-center rounded-lg text-white ' . self::ICONOS_BG[$tono] . '">' . icono($c['icono'], 'h-4 w-4') . '</span>' . e($c['etq']) . '</div>'
-                . '<div class="mt-2 flex items-center justify-center gap-3"><p class="font-display text-3xl font-extrabold text-tinta">' . $c['valor'] . '</p>' . $anillo . '</div>'
-                . '<p class="mt-2">' . self::chip($c['pill'], $tono) . '</p><p class="mt-1 text-xs text-slate-600">' . e($c['txt']) . '</p></article>';
+                . '<div class="mt-2 flex items-center justify-center gap-3"><p class="font-display text-3xl font-extrabold text-tinta" data-conteo>' . $c['valor'] . '</p>' . $anillo . $linea . '</div>'
+                . '<p class="mt-2">' . self::chip($c['pill'], $tono) . '</p><p class="mt-1 text-xs text-slate-600">' . e($c['txt']) . '</p><span class="cifra-esquina ' . self::ICONOS_BG[$tono] . '" aria-hidden="true"></span></article>';
         }
         return $h . '</div>';
     }
