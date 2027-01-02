@@ -28,7 +28,8 @@ $grupos = Menu::grupos();
   </div>
   <div class="relative hidden lg:block">
     <?php foreach ($grupos as $g): $n = count($g['items']); ?>
-      <div id="panel-<?= e($g['id']) ?>" role="region" aria-label="Menú <?= e($g['titulo']) ?>" hidden class="absolute inset-x-0 top-0 z-50 border-b border-ciruela-100 bg-white shadow-2xl">
+      <div id="panel-<?= e($g['id']) ?>" role="region" aria-label="Menú <?= e($g['titulo']) ?>" hidden class="absolute inset-x-0 top-0 z-50 animate-subir border-b-4 border-mostaza-400 bg-white shadow-2xl">
+        <span data-flecha aria-hidden="true" class="absolute -top-2 z-10 h-4 w-4 -translate-x-1/2 rotate-45 rounded-sm bg-mostaza-400"></span>
         <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-6">
           <div class="pointer-events-none absolute inset-0 renglones opacity-40"></div>
           <div class="relative grid gap-3 <?= $n > 4 ? 'grid-cols-4' : 'grid-cols-3' ?>">
